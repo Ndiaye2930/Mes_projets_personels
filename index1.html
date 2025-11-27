@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Portfolio - Développeuse Web Mobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href=" style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Mon Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#competences">Compétences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projets">Projets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Accueil -->
+    <section id="accueil" class="text-center py-5">
+        <div class="container">
+            <h1 class="display-4">Bonjour, je suis Marième Ndiaye</h1>
+            <p class="lead">Développeuse Web Mobile spécialisée en HTML, JavaScript et Bootstrap.</p>
+        </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Mes Compétences</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>HTML</h4>
+                    <p>Création de structures de page web responsives et accessibles.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>JavaScript</h4>
+                    <p>Développement de fonctionnalités interactives et dynamiques.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Bootstrap</h4>
+                    <p>Utilisation de Bootstrap pour des designs modernes et responsives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Mes Projets</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="photo 1.webp" class="card-img-top" alt="Page Web Dynamique Blog">
+                        <div class="card-body">
+                            <h5 class="card-title">Page Web Dynamique de Blog</h5>
+                            <p class="card-text">Création d'une page web dynamique de blog avec JavaScript.
+                                L'utilisateur peut ajouter des articles, les modifier et les supprimer sans avoir besoin
+                                de recharger la page. L'interface est épurée et optimisée pour les appareils mobiles,
+                                avec des fonctionnalités interactives telles que des commentaires et un système de
+                                "like".</p>
+                            <a href="#" class="btn btn-primary" target="_blank">Voir le
+                                projet</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="photo 2.webp" class="card-img-top" alt="Application Mobile Gestion de Tâches">
+                        <div class="card-body">
+                            <h5 class="card-title">Application Mobile de Gestion de Tâches</h5>
+                            <p class="card-text">Développement d'une application mobile permettant aux utilisateurs de
+                                créer, suivre et organiser leurs tâches quotidiennes. L'interface utilisateur est
+                                intuitive et l'application utilise des fonctionnalités de stockage local pour conserver
+                                les données même sans connexion Internet.</p>                          
+                            <a href="#" class="btn btn-primary" target="_blank">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="photo 3.webp" class="card-img-top" alt="Site Web Boutique">
+                        <div class="card-body">
+                            <h5 class="card-title">Site Web Boutique en ligne</h5>
+                            <p class="card-text">Création d'un site web responsive pour une boutique en ligne, avec un
+                                design moderne et une navigation fluide. Le site est optimisé pour les mobiles et permet
+                                aux utilisateurs de parcourir les produits facilement. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed commodi numquam culpa dolorum quisquam, fugiat quos sit facilis ea</p>
+                            <a href="#" class="btn btn-primary" target="_blank">Voir le projet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Contactez-moi</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Nom</label>
+                    <input type="text" class="form-control" id="nom" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Marième Ndiaye - Tous droits réservés.</p>
+        <p><a href="https://github.com/tonprofil" target="_blank" class="text-white">GitHub</a> | <a
+                href="https://www.linkedin.com/in/tonprofil" target="_blank" class="text-white">LinkedIn</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #fff;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+}
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+header {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  color: white;
+  text-align: center;
+  padding: 2em;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav h1 {
+  margin: 0;
+}
+#mode-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+.profile {
+  border-radius: 50%;
+  width: 150px;
+  margin: 1em auto;
+}
+.btn {
+  background: #fff;
+  color: #2575fc;
+  padding: 0.7em 1.5em;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+section {
+  padding: 2em;
+  text-align: center;
+}
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1em;
+  margin-top: 1em;
+}
+.skills-grid div,
+.card {
+  padding: 1em;
+  background: #f1f1f1;
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.skills-grid img {
+  width: 40px;
+}
+footer {
+  text-align: center;
+  padding: 1em;
+  background: #222;
+  color: #fff;
+}
