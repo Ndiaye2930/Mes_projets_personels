@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linking Worlds SUARL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+:root {
+  --green: #198754;
+  --purple: #6f42c1;
+  --white: #ffffff;
+}
+
+body {
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--white);
+}
+.navbar .nav-link {
+  color: var(--purple);
+  font-weight: 500;
+  transition: 0.3s;
+}
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  color: var(--green);
+}
+
+/* Hero */
+#hero {
+  height: 110vh;
+  background: linear-gradient(120deg, var(--green), var(--purple));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 100px 20px;
+}
+#hero h1 { font-size: 3.5rem; font-weight: 700; }
+#hero p { font-size: 1.4rem; margin-top: 1rem; max-width: 1200px; }
+
+/* Boutons */
+.btn-success {
+  background-color: var(--green);
+  border-color: var(--green);
+  font-weight: 600;
+}
+.btn-success:hover {
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+
+/* Sections */
+section { padding: 120px 0; }
+.section-title {
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--purple);
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+}
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--green);
+  display: block;
+  margin: 15px auto 0;
+  border-radius: 10px;
+}
+
+/* Cards avec hover dégradé mauve → vert */
+.card {
+  border-radius: 15px;
+  padding: 40px 25px;
+  height: 100%;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  background: linear-gradient(135deg, var(--purple), var(--green)); /* dégradé mauve → vert */
+  color: var(--white);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card:hover i {
+  color: #ffffff; /* icône devient blanche */
+}
+
+/* Chiffres Clés */
+#stats {
+  background: linear-gradient(120deg, var(--green), var(--purple));
+  color: var(--white);
+}
+.stat { text-align: center; padding: 40px 20px; }
+.stat i { font-size: 3rem; margin-bottom: 15px; }
+.stat h3 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+
+/* Valeurs */
+#values .icon { font-size: 3rem; color: var(--green); margin-bottom: 20px; }
+
+/* Témoignages */
+#testimonials { background-color: #ffffff; }
+.testimonial {
+  background: #f2f3f7;
+  padding: 40px;
+  border-radius: 15px;
+  font-style: italic;
+  position: relative;
+}
+.testimonial::before {
+  content: "“";
+  font-size: 4rem;
+  color: var(--green);
+  position: absolute;
+  top: -20px;
+  left: 20px;
+}
+.testimonial h5 { color: var(--purple); font-weight: 600; margin-top: 15px; }
+
+/* Partenaires */
+#partners { background-color: #f8f9fa; }
+.partner-logo {
+  font-size: 2.5rem;
+  color: var(--purple);
+  margin: 20px;
+  opacity: 0.8;
+}
+.partner-logo:hover { opacity: 1; color: var(--green); }
+
+/* Impact */
+#impact {
+  background: linear-gradient(120deg, var(--purple), var(--green));
+  color: var(--white);
+  text-align: center;
+}
+#impact h3 { font-size: 2.2rem; }
+#impact p { max-width: 700px; margin: 15px auto; line-height: 1.8; }
+
+/* Footer */
+footer { background-color: var(--green); color: var(--white); }
+footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
+footer a:hover { color: var(--purple); }
+.footer-contact { background-color: var(--purple); padding: 60px 20px; }
+.footer-contact p { max-width: 700px; margin: 0 auto; }
+
+/* Animation douce */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease-out;
+}
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="45" class="me-2">
+        Linking Worlds
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
+            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+              <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
+              <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
+              <li><a class="dropdown-item" href="btp.html">BTP</a></li>
+              <li><a class="dropdown-item" href="fournitures.html">Fournitures & Prestations</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav> 
+
+   <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <h1>Linking Worlds SUARL</h1>
+      <p>Développement durable • Commerce • BTP • Import/Export • Services</p>
+      <div>
+        <a href="services.html" class="btn btn-lg btn-success me-2"><i class="fas fa-eye me-1"></i> Découvrir nos activités</a>
+        <a href="contact.html" class="btn btn-lg btn-outline-light"><i class="fas fa-envelope me-1"></i> Nous contacter</a>
+      </div>
+    </div>
+  </section> 
+
+  <!-- Domaines -->
+  <section id="services-home" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Nos Domaines d’Activité</h2>
+    <div class="row g-5 text-center">
+      <div class="col-md-3" data-animate>
+        <div class="card shadow-sm">
+          <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+          <h5>Développement durable</h5>
+          <p>Nous œuvrons pour des solutions respectueuses de l’environnement et socialement responsables.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-animate>
+        <div class="card shadow-sm">
+          <i class="fas fa-handshake fa-3x text-success mb-3"></i>
+          <h5>Commerce & Services</h5>
+          <p>Distribution et partenariat équitable, soutenant la croissance locale et régionale.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-animate>
+        <div class="card shadow-sm">
+          <i class="fas fa-plane fa-3x text-success mb-3"></i>
+          <h5>Import/Export & Logistique</h5>
+          <p>Accompagnement complet en douane, transport et logistique internationale.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-animate>
+        <div class="card shadow-sm">
+          <i class="fas fa-building fa-3x text-success mb-3"></i>
+          <h5>BTP & Infrastructures</h5>
+          <p>Construction de bâtiments modernes, infrastructures publiques et aménagements urbains durables.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <!-- Chiffres Clés -->
+  <section id="stats">
+    <div class="container py-5">
+      <h2 class="section-title text-white">Nos Chiffres Clés</h2>
+      <div class="row g-4 text-center">
+        <div class="col-md-3" data-animate>
+          <div class="stat">
+            <i class="fas fa-briefcase"></i>
+            <h3 class="counter" data-target="120">0</h3>
+            <p>Projets réalisés</p>
+          </div>
+        </div>
+        <div class="col-md-3" data-animate>
+          <div class="stat">
+            <i class="fas fa-users"></i>
+            <h3 class="counter" data-target="60">0</h3>
+            <p>Partenaires & clients</p>
+          </div>
+        </div>
+        <div class="col-md-3" data-animate>
+          <div class="stat">
+            <i class="fas fa-hard-hat"></i>
+            <h3 class="counter" data-target="25">0</h3>
+            <p>Chantiers BTP</p>
+          </div>
+        </div>
+        <div class="col-md-3" data-animate>
+          <div class="stat">
+            <i class="fas fa-globe-africa"></i>
+            <h3 class="counter" data-target="10">0</h3>
+            <p>Pays partenaires</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section id="values">
+    <div class="container text-center">
+      <h2 class="section-title">Nos Valeurs et Engagements</h2>
+      <div class="row g-4">
+        <div class="col-md-3" data-animate>
+          <i class="fas fa-globe icon"></i>
+          <h5>Durabilité</h5>
+          <p>Chaque action vise à protéger notre planète et améliorer la qualité de vie.</p>
+        </div>
+        <div class="col-md-3" data-animate>
+          <i class="fas fa-heart icon"></i>
+          <h5>Intégrité</h5>
+          <p>Nous menons nos projets avec transparence, confiance et respect mutuel.</p>
+        </div>
+        <div class="col-md-3" data-animate>
+          <i class="fas fa-lightbulb icon"></i>
+          <h5>Innovation</h5>
+          <p>Des idées créatives au service du progrès et de la performance durable.</p>
+        </div>
+        <div class="col-md-3" data-animate>
+          <i class="fas fa-users icon"></i>
+          <h5>Solidarité</h5>
+          <p>Un engagement profond pour nos communautés et nos partenaires.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Ce que disent nos partenaires</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-animate>
+          <div class="testimonial">
+            <p>“Une équipe professionnelle et passionnée, toujours à l’écoute des besoins du client.”</p>
+            <h5>- Société BTP Afrique</h5>
+          </div>
+        </div>
+        <div class="col-md-4" data-animate>
+          <div class="testimonial">
+            <p>“Leur approche durable et humaine a véritablement fait la différence dans notre collaboration.”</p>
+            <h5>- EcoTrade Sénégal</h5>
+          </div>
+        </div>
+        <div class="col-md-4" data-animate>
+          <div class="testimonial">
+            <p>“Des projets menés avec excellence et responsabilité. Un vrai modèle sénégalais de réussite.”</p>
+            <h5>- Partenaire International</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partenaires -->
+  <!-- Collaborations & Projets Récents -->
+<section id="partners" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title mb-5">Nos Collaborations & Projets Récents</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 h-100">
+          <i class="fas fa-water fa-3x text-success mb-3"></i>
+          <h5>Projet de dessalement de l’eau de mer des Mamelles</h5>
+          <p>En collaboration avec <strong>Pfeiffer Sénégal</strong> — conception et réalisation d’une station moderne de dessalement pour renforcer l’accès à l’eau potable à Dakar.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 h-100">
+          <i class="fas fa-recycle fa-3x text-success mb-3"></i>
+          <h5>Projet de dépollution de la Baie de Hann</h5>
+          <p>Mené avec <strong>SADE</strong> et <strong>NGE</strong> — assainissement, traitement des eaux usées et restauration écologique de la baie.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 h-100">
+          <i class="fas fa-school fa-3x text-success mb-3"></i>
+          <h5>Projet de remplacement des abris provisoires</h5>
+          <p>En partenariat avec <strong>BATINOV</strong> — construction d’infrastructures scolaires modernes pour le <strong>Ministère de l’Éducation nationale</strong>.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm p-4 h-100">
+          <i class="fas fa-industry fa-3x text-success mb-3"></i>
+          <h5>Projet de construction de la Zone Économique Spéciale de Diass</h5>
+          <p>En collaboration avec <strong>SERTEM Diass Industries</strong> — développement d’une plateforme industrielle stratégique pour la croissance économique du Sénégal.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm p-4 h-100">
+          <i class="fas fa-swimmer fa-3x text-success mb-3"></i>
+          <h5>Projet de rénovation de la Piscine Olympique</h5>
+          <p>Dans le cadre des <strong>Jeux Olympiques de la Jeunesse 2026</strong>, en partenariat avec <strong>SATOM</strong>, <strong>SOGEA</strong> et <strong>MAJUBA</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Impact -->
+  <section id="impact">
+    <div class="container">
+      <h2 class="section-title text-white">Notre Impact</h2>
+      <h3 data-animate>Construire un avenir meilleur pour le Sénégal et l’Afrique</h3>
+      <p data-animate>Linking Worlds SUARL s’engage pour la durabilité économique, sociale et environnementale. Nous développons des projets qui favorisent la croissance inclusive, la réduction des inégalités et la protection de l’environnement.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-5">
+  <div class="container">
+    <!-- Contact -->
+    <div class="footer-contact text-center mb-4">
+      <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
+      <p>
+        <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye <br>
+        <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+        <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+        <strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
+        <strong>NINEA :</strong> 00411831 1 D1<br>
+        <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+      </p>
+    </div>
+
+    <!-- Réseaux sociaux -->
+    <div class="footer-social text-center mb-4">
+      <h5 class="mb-3">Suivez-nous</h5>
+        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
+      <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
+      <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center py-3 border-top border-secondary">
+      <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Apparition douce au scroll
+    const elements = document.querySelectorAll('[data-animate]');
+    function animateOnScroll() {
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', animateOnScroll);
+    animateOnScroll();
+   const counters = document.querySelectorAll('.counter');
+
+    const startCounting = (counter) => {
+      const target = +counter.getAttribute('data-target');
+      const speed = 80; // ajustable : plus petit = plus rapide
+      const increment = target / speed;
+
+      const updateCount = () => {
+        const current = +counter.innerText;
+        if (current < target) {
+          counter.innerText = Math.ceil(current + increment);
+          setTimeout(updateCount, 40);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCount();
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounting(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(counter => observer.observe(counter));
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

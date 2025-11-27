@@ -1,0 +1,45 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+nav.navbar {
+  background-color: white;
+}
+.nav-link.active {
+  font-weight: 600;
+  color: #198754 !important;
+}
+#hero {
+  background: url('../img/hero-bg.jpg') center/cover no-repeat;
+  color: white;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+#hero .btn {
+  background-color: #198754;
+  color: white;
+  font-weight: 600;
+}
+section {
+  padding: 80px 0;
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #198754;
+}
+footer {
+  background: #198754;
+  color: white;
+  padding: 40px 0;
+}
+footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.card h5 {
+  color: #198754;
+}

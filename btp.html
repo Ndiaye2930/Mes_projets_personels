@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BTP - Linking Worlds SUARL</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #198754;
+      --purple: #6f42c1;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar { background-color: var(--white); }
+    .navbar .nav-link { color: var(--purple); font-weight: 500; transition: 0.3s; }
+    .navbar .nav-link.active,
+    .navbar .nav-link:hover { color: var(--green); }
+
+    /* Hero */
+    #btp-hero {
+      background: linear-gradient(120deg, var(--purple), var(--green));
+      color: var(--white);
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding-top: 80px;
+    }
+    #btp-hero h1 { font-weight: 700; }
+
+    /* Section title */
+    .section-title {
+      font-weight: 700;
+      color: var(--purple);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: var(--green);
+      display: block;
+      margin: 15px auto 0;
+      border-radius: 10px;
+    }
+
+    /* Cards */
+    .card {
+      border-radius: 15px;
+      padding: 30px 25px;
+      background-color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card i {
+      font-size: 3rem;
+      color: var(--green);
+      margin-bottom: 15px;
+      transition: color 0.3s ease;
+    }
+    .card:hover {
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      color: var(--white);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    .card:hover i,
+    .card:hover .card-title,
+    .card:hover .card-text { color: #fff; }
+
+    /* Buttons */
+    .btn-green {
+      background-color: var(--green);
+      color: #fff;
+      border-radius: 50px;
+      padding: 10px 25px;
+      transition: 0.3s;
+    }
+    .btn-green:hover {
+      background-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--green);
+      color: var(--white);
+    }
+    footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
+    footer a:hover { color: var(--purple); }
+    .footer-contact { background-color: var(--purple); padding: 60px 20px; }
+    .footer-contact p { max-width: 700px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="40" class="me-2"> Linking Worlds
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+  <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
+            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+              <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
+              <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
+              <li><a class="dropdown-item" href="btp.html">BTP</a></li>
+              <li><a class="dropdown-item" href="fournitures.html">Fournitures & Prestations</a></li>
+            </ul>          <li class="nav-item"><a class="nav-link active" href="btp.html">BTP</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="btp-hero" data-aos="fade-down">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Bâtiments & Travaux Publics</h1>
+      <p class="lead">Construction, rénovation, matériaux et services de chantier pour tous vos projets</p>
+      <a href="contact.html" class="btn btn-green mt-3">Demandez un devis</a>
+    </div>
+  </section>
+
+  <!-- Prestations BTP -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Nos Prestations BTP</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="fas fa-building"></i>
+              <h5 class="card-title">Construction & Rénovation</h5>
+              <p class="card-text">Réalisation de tous types de bâtiments et infrastructures, rénovation complète ou partielle, respect des normes et sécurité.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="fas fa-cubes"></i>
+              <h5 class="card-title">Vente de matériaux</h5>
+              <p class="card-text">Béton, ciment, fer, sable, outillage et quincaillerie essentiels pour vos projets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="fas fa-digging"></i>
+              <h5 class="card-title">Terrassement & Fondations</h5>
+              <p class="card-text">Excavation, nivellement, préparation de terrain et fondations solides.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="card h-100">
+            <div class="card-body">
+              <i class="fas fa-tools"></i>
+              <h5 class="card-title">Outillage & Équipement</h5>
+              <p class="card-text">Fourniture d’outils professionnels, équipements de chantier et matériel de manutention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processus -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Notre Processus</h2>
+      <div class="row text-center g-4 mt-4">
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+          <i class="fas fa-search fa-3x text-success mb-3"></i>
+          <h5>Étude du projet</h5>
+          <p>Analyse du site et définition des besoins du client.</p>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+          <i class="fas fa-pencil-ruler fa-3x text-success mb-3"></i>
+          <h5>Conception & Plan</h5>
+          <p>Plans détaillés et devis adaptés aux attentes.</p>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+          <i class="fas fa-hard-hat fa-3x text-success mb-3"></i>
+          <h5>Réalisation</h5>
+          <p>Construction et suivi du chantier selon les normes.</p>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+          <i class="fas fa-thumbs-up fa-3x text-success mb-3"></i>
+          <h5>Livraison & Suivi</h5>
+          <p>Réception du chantier et accompagnement post-livraison.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Ils nous font confiance</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 text-center p-3">
+            <p>"Travail sérieux et qualité irréprochable. Notre bâtiment a été livré dans les délais."</p>
+            <h6 class="fw-bold mt-3">— M. Diouf</h6>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 text-center p-3">
+            <p>"Équipe professionnelle, respect des normes et matériaux de qualité."</p>
+            <h6 class="fw-bold mt-3">— A. Sow</h6>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 text-center p-3">
+            <p>"Nous recommandons Linking Worlds pour tout projet de construction."</p>
+            <h6 class="fw-bold mt-3">— S. Fall</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Questions fréquentes</h2>
+      <div class="accordion mt-4" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+              Quels types de bâtiments réalisez-vous ?
+            </button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Nous réalisons des bâtiments résidentiels, commerciaux et infrastructures publiques.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+              Fournissez-vous le matériel nécessaire pour le chantier ?
+            </button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Oui, nous fournissons tout le matériel et outillage nécessaire selon le projet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-5">
+    <div class="container">
+      <!-- Contact -->
+      <div class="footer-contact text-center mb-4">
+        <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
+        <p>
+          <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye <br>
+          <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+          <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+          <strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
+          <strong>NINEA :</strong> 00411831 1 D1<br>
+          <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+        </p>
+      </div>
+
+      <!-- Réseaux sociaux -->
+      <div class="footer-social text-center mb-4">
+        <h5 class="mb-3">Suivez-nous</h5>
+        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
+        <a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
+        <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
+        <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
+        <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-center py-3 border-top border-secondary">
+        <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+
+</body>
+</html>
