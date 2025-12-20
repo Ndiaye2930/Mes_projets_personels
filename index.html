@@ -3,181 +3,547 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linking Worlds SUARL</title>
+  <title>Linking Worlds SUARL | Excellence & Développement Durable</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-:root {
-  --green: #198754;
-  --purple: #6f42c1;
-  --white: #ffffff;
-}
+    :root {
+      --primary-green: #1a9f6e;
+      --dark-green: #147a54;
+      --primary-purple: #7b4ae2;
+      --dark-purple: #5d2ec9;
+      --light-bg: #f8f9fa;
+      --white: #ffffff;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --gradient-primary: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+      --gradient-dark: linear-gradient(135deg, var(--dark-purple), var(--dark-green));
+      --gradient-light: linear-gradient(135deg, #f0f7ff, #e6f7f0);
+      --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
 
-body {
-  scroll-behavior: smooth;
-  font-family: 'Poppins', sans-serif;
-  background-color: #f8f9fa;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-/* Navbar */
-.navbar {
-  background-color: var(--white);
-}
-.navbar .nav-link {
-  color: var(--purple);
-  font-weight: 500;
-  transition: 0.3s;
-}
-.navbar .nav-link.active,
-.navbar .nav-link:hover {
-  color: var(--green);
-}
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
 
-/* Hero */
-#hero {
-  height: 110vh;
-  background: linear-gradient(120deg, var(--green), var(--purple));
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 100px 20px;
-}
-#hero h1 { font-size: 3.5rem; font-weight: 700; }
-#hero p { font-size: 1.4rem; margin-top: 1rem; max-width: 1200px; }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+    }
 
-/* Boutons */
-.btn-success {
-  background-color: var(--green);
-  border-color: var(--green);
-  font-weight: 600;
-}
-.btn-success:hover {
-  background-color: var(--purple);
-  border-color: var(--purple);
-}
+    /* Navbar améliorée */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: var(--transition);
+    }
 
-/* Sections */
-section { padding: 120px 0; }
-.section-title {
-  font-weight: 700;
-  margin-bottom: 3rem;
-  color: var(--purple);
-  text-transform: uppercase;
-  text-align: center;
-  position: relative;
-}
-.section-title::after {
-  content: "";
-  width: 80px;
-  height: 4px;
-  background: var(--green);
-  display: block;
-  margin: 15px auto 0;
-  border-radius: 10px;
-}
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* Cards avec hover dégradé mauve → vert */
-.card {
-  border-radius: 15px;
-  padding: 40px 25px;
-  height: 100%;
-  background-color: #ffffff;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
+    .navbar-brand img {
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
 
-.card:hover {
-  background: linear-gradient(135deg, var(--purple), var(--green)); /* dégradé mauve → vert */
-  color: var(--white);
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-}
+    .navbar-brand:hover img {
+      transform: rotate(-5deg) scale(1.05);
+    }
 
-.card:hover i {
-  color: #ffffff; /* icône devient blanche */
-}
+    .nav-link {
+      font-weight: 500;
+      padding: 8px 20px !important;
+      margin: 0 5px;
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+      color: var(--text-dark) !important;
+    }
 
-/* Chiffres Clés */
-#stats {
-  background: linear-gradient(120deg, var(--green), var(--purple));
-  color: var(--white);
-}
-.stat { text-align: center; padding: 40px 20px; }
-.stat i { font-size: 3rem; margin-bottom: 15px; }
-.stat h3 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transform: translateX(-50%);
+      transition: var(--transition);
+    }
 
-/* Valeurs */
-#values .icon { font-size: 3rem; color: var(--green); margin-bottom: 20px; }
+    .nav-link:hover::before,
+    .nav-link.active::before {
+      width: 80%;
+    }
 
-/* Témoignages */
-#testimonials { background-color: #ffffff; }
-.testimonial {
-  background: #f2f3f7;
-  padding: 40px;
-  border-radius: 15px;
-  font-style: italic;
-  position: relative;
-}
-.testimonial::before {
-  content: "“";
-  font-size: 4rem;
-  color: var(--green);
-  position: absolute;
-  top: -20px;
-  left: 20px;
-}
-.testimonial h5 { color: var(--purple); font-weight: 600; margin-top: 15px; }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-purple) !important;
+      transform: translateY(-2px);
+    }
 
-/* Partenaires */
-#partners { background-color: #f8f9fa; }
-.partner-logo {
-  font-size: 2.5rem;
-  color: var(--purple);
-  margin: 20px;
-  opacity: 0.8;
-}
-.partner-logo:hover { opacity: 1; color: var(--green); }
+    .dropdown-menu {
+      border: none;
+      border-radius: 15px;
+      box-shadow: var(--shadow-lg);
+      padding: 10px;
+      margin-top: 10px;
+    }
 
-/* Impact */
-#impact {
-  background: linear-gradient(120deg, var(--purple), var(--green));
-  color: var(--white);
-  text-align: center;
-}
-#impact h3 { font-size: 2.2rem; }
-#impact p { max-width: 700px; margin: 15px auto; line-height: 1.8; }
+    .dropdown-item {
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin: 5px 0;
+      transition: var(--transition);
+    }
 
-/* Footer */
-footer { background-color: var(--green); color: var(--white); }
-footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
-footer a:hover { color: var(--purple); }
-.footer-contact { background-color: var(--purple); padding: 60px 20px; }
-.footer-contact p { max-width: 700px; margin: 0 auto; }
+    .dropdown-item:hover {
+      background: var(--gradient-light);
+      transform: translateX(10px);
+      color: var(--primary-purple);
+    }
 
-/* Animation douce */
-[data-animate] {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: 0.8s ease-out;
-}
-[data-animate].visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-</style>
+    /* Hero Section Spectaculaire */
+    #hero {
+      min-height: 100vh;
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px;
+      color: var(--white);
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    #hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      line-height: 1.2;
+    }
+
+    #hero p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Boutons élégants */
+    .btn {
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-success {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: 0 10px 30px rgba(123, 74, 226, 0.3);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(123, 74, 226, 0.4);
+      background: var(--gradient-dark);
+    }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 60px;
+      position: relative;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--gradient-primary);
+      border-radius: 5px;
+    }
+
+    /* Cards modernes */
+    .card {
+      border: none;
+      border-radius: 20px;
+      padding: 40px 30px;
+      height: 100%;
+      background: var(--white);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card i {
+      font-size: 3.5rem;
+      margin-bottom: 25px;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .card:hover i {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .card h5 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+
+    .card:hover h5 {
+      color: var(--primary-purple);
+    }
+
+    /* Section Chiffres */
+    #stats {
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stats::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .stat {
+      padding: 50px 20px;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+    }
+
+    .stat:hover {
+      transform: translateY(-10px);
+    }
+
+    .stat i {
+      font-size: 4rem;
+      margin-bottom: 25px;
+      background: rgba(255,255,255,0.2);
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+
+    .stat:hover i {
+      transform: scale(1.1) rotate(15deg);
+      background: rgba(255,255,255,0.3);
+    }
+
+    .counter {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Témoignages */
+    .testimonial {
+      background: var(--white);
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .testimonial:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial::before {
+      content: "❝";
+      font-size: 6rem;
+      color: var(--primary-green);
+      position: absolute;
+      top: -30px;
+      left: 30px;
+      opacity: 0.2;
+      font-family: serif;
+    }
+
+    .testimonial p {
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Footer amélioré */
+    footer {
+      background: #111827;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-contact {
+      background: var(--gradient-dark);
+      padding: 70px 40px;
+      border-radius: 30px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--gradient-primary);
+      transform: translateY(-5px) rotate(10deg);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      #hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .counter {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+      }
+      
+      .card {
+        margin-bottom: 30px;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+    }
+
+    /* Effets de particules pour le hero */
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
-        <img src="assets/img/logo.JPG" alt="Logo" height="45" class="me-2">
-        Linking Worlds
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="55">
+        <span>Linking Worlds</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
@@ -190,6 +556,7 @@ footer a:hover { color: var(--purple); }
             <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
             <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
               <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+              <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
               <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
               <li><a class="dropdown-item" href="btp.html">BTP</a></li>
@@ -200,87 +567,100 @@ footer a:hover { color: var(--purple); }
         </ul>
       </div>
     </div>
-  </nav> 
+  </nav>
 
-   <!-- Hero -->
+  <!-- Hero Section -->
   <section id="hero">
+    <div class="particles" id="particles-js"></div>
     <div class="container">
-      <h1>Linking Worlds SUARL</h1>
-      <p>Développement durable • Commerce • BTP • Import/Export • Services</p>
-      <div>
-        <a href="services.html" class="btn btn-lg btn-success me-2"><i class="fas fa-eye me-1"></i> Découvrir nos activités</a>
-        <a href="contact.html" class="btn btn-lg btn-outline-light"><i class="fas fa-envelope me-1"></i> Nous contacter</a>
+      <div class="hero-content">
+        <h1 class="mb-4">Linking Worlds SUARL</h1>
+        <p class="lead mb-5">Développement durable • Commerce • BTP • Import/Export • Services</p>
+        <p class="mb-5">Nous connectons les opportunités, construisons l'avenir et créons des ponts durables entre les économies mondiales et locales</p>
+        <div class="mt-5">
+          <a href="services.html" class="btn btn-success btn-lg me-3">
+            <i class="fas fa-rocket me-2"></i> Découvrir nos activités
+          </a>
+          <a href="contact.html" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-paper-plane me-2"></i> Nous contacter
+          </a>
+        </div>
       </div>
     </div>
-  </section> 
+  </section>
 
-  <!-- Domaines -->
+  <!-- Domaines d'Activité -->
   <section id="services-home" class="bg-light">
-  <div class="container">
-    <h2 class="section-title">Nos Domaines d’Activité</h2>
-    <div class="row g-5 text-center">
-      <div class="col-md-3" data-animate>
-        <div class="card shadow-sm">
-          <i class="fas fa-leaf fa-3x text-success mb-3"></i>
-          <h5>Développement durable</h5>
-          <p>Nous œuvrons pour des solutions respectueuses de l’environnement et socialement responsables.</p>
-        </div>
-      </div>
-      <div class="col-md-3" data-animate>
-        <div class="card shadow-sm">
-          <i class="fas fa-handshake fa-3x text-success mb-3"></i>
-          <h5>Commerce & Services</h5>
-          <p>Distribution et partenariat équitable, soutenant la croissance locale et régionale.</p>
-        </div>
-      </div>
-      <div class="col-md-3" data-animate>
-        <div class="card shadow-sm">
-          <i class="fas fa-plane fa-3x text-success mb-3"></i>
-          <h5>Import/Export & Logistique</h5>
-          <p>Accompagnement complet en douane, transport et logistique internationale.</p>
-        </div>
-      </div>
-      <div class="col-md-3" data-animate>
-        <div class="card shadow-sm">
-          <i class="fas fa-building fa-3x text-success mb-3"></i>
-          <h5>BTP & Infrastructures</h5>
-          <p>Construction de bâtiments modernes, infrastructures publiques et aménagements urbains durables.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
- <!-- Chiffres Clés -->
-  <section id="stats">
-    <div class="container py-5">
-      <h2 class="section-title text-white">Nos Chiffres Clés</h2>
-      <div class="row g-4 text-center">
-        <div class="col-md-3" data-animate>
-          <div class="stat">
-            <i class="fas fa-briefcase"></i>
-            <h3 class="counter" data-target="120">0</h3>
-            <p>Projets réalisés</p>
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Nos Domaines d'Excellence</h2>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="card text-center h-100">
+            <i class="fas fa-leaf floating"></i>
+            <h5 class="fw-bold">Développement Durable</h5>
+            <p class="text-muted">Solutions écologiques innovantes pour un avenir responsable et résilient</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold mt-auto">En savoir plus →</a>
           </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <div class="stat">
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="card text-center h-100">
+            <i class="fas fa-handshake floating"></i>
+            <h5 class="fw-bold">Commerce & Services</h5>
+            <p class="text-muted">Partnership stratégique et distribution de qualité pour la croissance économique</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold mt-auto">En savoir plus →</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="card text-center h-100">
+            <i class="fas fa-globe-americas floating"></i>
+            <h5 class="fw-bold">Import/Export</h5>
+            <p class="text-muted">Logistique internationale et accompagnement douanier sur mesure</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold mt-auto">En savoir plus →</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="card text-center h-100">
+            <i class="fas fa-city floating"></i>
+            <h5 class="fw-bold">BTP & Infrastructures</h5>
+            <p class="text-muted">Construction moderne et aménagement urbain durable</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold mt-auto">En savoir plus →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chiffres Clés -->
+  <section id="stats">
+    <div class="container">
+      <h2 class="section-title text-center text-white mb-5">Notre Impact en Chiffres</h2>
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="stat text-center">
+            <i class="fas fa-project-diagram"></i>
+            <h3 class="counter" data-target="120">0</h3>
+            <p class="fs-5">Projets Réalisés</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="stat text-center">
             <i class="fas fa-users"></i>
             <h3 class="counter" data-target="60">0</h3>
-            <p>Partenaires & clients</p>
+            <p class="fs-5">Partenaires Satisfaits</p>
           </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <div class="stat">
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="stat text-center">
             <i class="fas fa-hard-hat"></i>
             <h3 class="counter" data-target="25">0</h3>
-            <p>Chantiers BTP</p>
+            <p class="fs-5">Chantiers Actifs</p>
           </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <div class="stat">
-            <i class="fas fa-globe-africa"></i>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="stat text-center">
+            <i class="fas fa-flag"></i>
             <h3 class="counter" data-target="10">0</h3>
-            <p>Pays partenaires</p>
+            <p class="fs-5">Pays Desservis</p>
           </div>
         </div>
       </div>
@@ -289,199 +669,661 @@ footer a:hover { color: var(--purple); }
 
   <!-- Valeurs -->
   <section id="values">
-    <div class="container text-center">
-      <h2 class="section-title">Nos Valeurs et Engagements</h2>
-      <div class="row g-4">
-        <div class="col-md-3" data-animate>
-          <i class="fas fa-globe icon"></i>
-          <h5>Durabilité</h5>
-          <p>Chaque action vise à protéger notre planète et améliorer la qualité de vie.</p>
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Nos Valeurs Fondatrices</h2>
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="text-center p-4">
+            <div class="icon-wrapper mb-4">
+              <i class="fas fa-globe fa-3x text-success"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Durabilité</h5>
+            <p class="text-muted">Engagement environnemental et social pour un impact positif durable</p>
+          </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <i class="fas fa-heart icon"></i>
-          <h5>Intégrité</h5>
-          <p>Nous menons nos projets avec transparence, confiance et respect mutuel.</p>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="text-center p-4">
+            <div class="icon-wrapper mb-4">
+              <i class="fas fa-shield-alt fa-3x text-success"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Intégrité</h5>
+            <p class="text-muted">Transparence, éthique et confiance dans toutes nos relations</p>
+          </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <i class="fas fa-lightbulb icon"></i>
-          <h5>Innovation</h5>
-          <p>Des idées créatives au service du progrès et de la performance durable.</p>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="text-center p-4">
+            <div class="icon-wrapper mb-4">
+              <i class="fas fa-lightbulb fa-3x text-success"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Innovation</h5>
+            <p class="text-muted">Solutions créatives et technologies de pointe pour exceller</p>
+          </div>
         </div>
-        <div class="col-md-3" data-animate>
-          <i class="fas fa-users icon"></i>
-          <h5>Solidarité</h5>
-          <p>Un engagement profond pour nos communautés et nos partenaires.</p>
+        <div class="col-lg-3 col-md-6" data-animate>
+          <div class="text-center p-4">
+            <div class="icon-wrapper mb-4">
+              <i class="fas fa-hands-helping fa-3x text-success"></i>
+            </div>
+            <h5 class="fw-bold mb-3">Solidarité</h5>
+            <p class="text-muted">Collaboration et soutien mutuel pour le développement communautaire</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Témoignages -->
-  <section id="testimonials">
+  <section id="testimonials" class="bg-light">
     <div class="container">
-      <h2 class="section-title">Ce que disent nos partenaires</h2>
+      <h2 class="section-title text-center mb-5">Ils Nous Font Confiance</h2>
       <div class="row g-4">
-        <div class="col-md-4" data-animate>
+        <div class="col-lg-4 col-md-6" data-animate>
           <div class="testimonial">
-            <p>“Une équipe professionnelle et passionnée, toujours à l’écoute des besoins du client.”</p>
-            <h5>- Société BTP Afrique</h5>
+            <p class="mb-4">"L'expertise et le professionnalisme de Linking Worlds ont dépassé nos attentes. Un partenaire fiable pour nos projets les plus ambitieux."</p>
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="rounded-circle bg-success p-2">
+                  <i class="fas fa-user text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="fw-bold mb-0">Directeur Général</h6>
+                <small class="text-muted">Société BTP Afrique</small>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="col-md-4" data-animate>
+        <div class="col-lg-4 col-md-6" data-animate>
           <div class="testimonial">
-            <p>“Leur approche durable et humaine a véritablement fait la différence dans notre collaboration.”</p>
-            <h5>- EcoTrade Sénégal</h5>
+            <p class="mb-4">"Une approche durable et humaine qui fait toute la différence. Leur engagement envers l'excellence est véritablement inspirant."</p>
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="rounded-circle bg-success p-2">
+                  <i class="fas fa-user text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="fw-bold mb-0">PDG</h6>
+                <small class="text-muted">EcoTrade Sénégal</small>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="col-md-4" data-animate>
+        <div class="col-lg-4 col-md-6" data-animate>
           <div class="testimonial">
-            <p>“Des projets menés avec excellence et responsabilité. Un vrai modèle sénégalais de réussite.”</p>
-            <h5>- Partenaire International</h5>
+            <p class="mb-4">"Un modèle de réussite sénégalais qui combine parfaitement innovation traditionnelle et vision internationale."</p>
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="rounded-circle bg-success p-2">
+                  <i class="fas fa-user text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="fw-bold mb-0">Partenaire International</h6>
+                <small class="text-muted">Europe-Afrique Business Group</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Partenaires -->
-  <!-- Collaborations & Projets Récents -->
+  <!-- Partenaires & Projets -->
 <section id="partners" class="py-5 bg-light">
-  <div class="container text-center">
-    <h2 class="section-title mb-5">Nos Collaborations & Projets Récents</h2>
-    <div class="row g-4">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Partenariats Stratégiques & Projets</h2>
+    <p class="text-center text-muted mb-5">Découvrez nos collaborations et réalisations majeures</p>
 
-      <div class="col-md-4">
-        <div class="card shadow-sm p-4 h-100">
-          <i class="fas fa-water fa-3x text-success mb-3"></i>
-          <h5>Projet de dessalement de l’eau de mer des Mamelles</h5>
-          <p>En collaboration avec <strong>Pfeiffer Sénégal</strong> — conception et réalisation d’une station moderne de dessalement pour renforcer l’accès à l’eau potable à Dakar.</p>
+   <!-- Projet 1: Dessalement Eau de Mer -->
+<div class="row align-items-center mb-5" data-animate>
+  <div class="col-md-6">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4">
+          <div class="icon-wrapper bg-success bg-gradient rounded-circle p-3 me-3">
+            <i class="fas fa-tint fa-2x text-white"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-1">Dessalement Eau de Mer</h4>
+            <span class="badge bg-success bg-gradient">Projet Clé</span>
+          </div>
+        </div>
+        <p class="text-muted mb-4">
+          Collaboration stratégique avec <strong>Pfeiffer Sénégal</strong> pour la construction 
+          d'une station moderne de dessalement aux Mamelles, capable de produire 
+          50,000 m³ d'eau potable par jour.
+        </p>
+        <div class="partner-info">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-calendar-alt text-success me-2"></i>
+            <span>Durée: 2022-2024</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="fas fa-map-marker-alt text-success me-2"></i>
+            <span>Localisation: Mamelles, Dakar</span>
+          </div>
         </div>
       </div>
-
-      <div class="col-md-4">
-        <div class="card shadow-sm p-4 h-100">
-          <i class="fas fa-recycle fa-3x text-success mb-3"></i>
-          <h5>Projet de dépollution de la Baie de Hann</h5>
-          <p>Mené avec <strong>SADE</strong> et <strong>NGE</strong> — assainissement, traitement des eaux usées et restauration écologique de la baie.</p>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="card shadow-sm p-4 h-100">
-          <i class="fas fa-school fa-3x text-success mb-3"></i>
-          <h5>Projet de remplacement des abris provisoires</h5>
-          <p>En partenariat avec <strong>BATINOV</strong> — construction d’infrastructures scolaires modernes pour le <strong>Ministère de l’Éducation nationale</strong>.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="card shadow-sm p-4 h-100">
-          <i class="fas fa-industry fa-3x text-success mb-3"></i>
-          <h5>Projet de construction de la Zone Économique Spéciale de Diass</h5>
-          <p>En collaboration avec <strong>SERTEM Diass Industries</strong> — développement d’une plateforme industrielle stratégique pour la croissance économique du Sénégal.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="card shadow-sm p-4 h-100">
-          <i class="fas fa-swimmer fa-3x text-success mb-3"></i>
-          <h5>Projet de rénovation de la Piscine Olympique</h5>
-          <p>Dans le cadre des <strong>Jeux Olympiques de la Jeunesse 2026</strong>, en partenariat avec <strong>SATOM</strong>, <strong>SOGEA</strong> et <strong>MAJUBA</strong>.</p>
-        </div>
-      </div>
-
     </div>
   </div>
+  <div class="col-md-6">
+    <div id="carouselDessalement" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselDessalement" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselDessalement" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselDessalement" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#carouselDessalement" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#carouselDessalement" data-bs-slide-to="4"></button> 
+      </div>
+      <div class="carousel-inner rounded-3 overflow-hidden shadow">
+        <div class="carousel-item active">
+          <img src="assets/img/pfeifer1.jpeg" 
+               class="d-block w-100" alt="Station de dessalement moderne" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/pfeifer2.jpeg" 
+               class="d-block w-100" alt="Installations techniques" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/pfeifer3.jpeg" 
+               class="d-block w-100" alt="Infrastructure hydraulique" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <!-- Photos supplémentaires -->
+        <div class="carousel-item">
+          <img src="assets/img/pfeifer4.jpeg" 
+               class="d-block w-100" alt="Traitement de l'eau de mer" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/pfeifer5.jpeg" 
+               class="d-block w-100" alt="Systèmes de filtration" style="height: 300px; object-fit: cover;">
+           
+        </div>
+         
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselDessalement" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselDessalement" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Projet 2: Dépollution Baie de Hann -->
+<div class="row align-items-center mb-5" data-animate>
+  <div class="col-md-6 order-md-2">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4">
+          <div class="icon-wrapper bg-success bg-gradient rounded-circle p-3 me-3">
+            <i class="fas fa-recycle fa-2x text-white"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-1">Dépollution Baie de Hann</h4>
+            <span class="badge bg-success bg-gradient">Environnement</span>
+          </div>
+        </div>
+        <p class="text-muted mb-4">
+          Partenariat avec <strong>SADE & NGE</strong> pour un projet ambitieux de restauration 
+          écologique de la baie de Hann, incluant le traitement des eaux usées 
+          et la réhabilitation des écosystèmes marins.
+        </p>
+        <div class="partner-info">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-calendar-alt text-success me-2"></i>
+            <span>Durée: 2021-2025</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="fas fa-map-marker-alt text-success me-2"></i>
+            <span>Localisation: Baie de Hann, Dakar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 order-md-1">
+    <div id="carouselDepollution" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="5"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="6"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="7"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="8"></button>
+        <button type="button" data-bs-target="#carouselDepollution" data-bs-slide-to="9"></button>
+       </div>
+      <div class="carousel-inner rounded-3 overflow-hidden shadow">
+        <div class="carousel-item active">
+          <img src="assets/img/nge10.jpeg" 
+               class="d-block w-100" alt="Travaux de dépollution" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge2.jpeg" 
+               class="d-block w-100" alt="Installations de traitement" style="height: 300px; object-fit: cover;">
+         
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge3.jpeg" 
+               class="d-block w-100" alt="Restauration écologique" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <!-- Photos supplémentaires (8 nouvelles) -->
+        <div class="carousel-item">
+          <img src="assets/img/nge5.jpeg" 
+               class="d-block w-100" alt="Nettoyage de la baie" style="height: 300px; object-fit: cover;">
+          
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge4.jpeg" 
+               class="d-block w-100" alt="Analyse de la qualité de l'eau" style="height: 300px; object-fit: cover;">
+          
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge6.jpeg" 
+               class="d-block w-100" alt="Traitement des déchets" style="height: 300px; object-fit: cover;">
+          
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge7.jpeg" 
+               class="d-block w-100" alt="Équipements spécialisés" style="height: 300px; object-fit: cover;">
+        
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge8.jpeg" 
+               class="d-block w-100" alt="Réhabilitation du littoral" style="height: 300px; object-fit: cover;">
+           >
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge9.jpeg" 
+               class="d-block w-100" alt="Systèmes de filtration" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/nge1.jpeg" 
+               class="d-block w-100" alt="Surveillance environnementale" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselDepollution" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselDepollution" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- Projet 3: Infrastructures Scolaires -->
+    <div class="row align-items-center mb-5" data-animate>
+      <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-4">
+              <div class="icon-wrapper bg-success bg-gradient rounded-circle p-3 me-3">
+                <i class="fas fa-school fa-2x text-white"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-1">Infrastructures Scolaires</h4>
+                <span class="badge bg-success bg-gradient">Social</span>
+              </div>
+            </div>
+            <p class="text-muted mb-4">
+              Collaboration avec <strong>BATINOV & Ministère de l'Éducation</strong> pour le remplacement 
+              d'abris provisoires par des bâtiments scolaires modernes et durables 
+              dans les régions défavorisées du Sénégal.
+            </p>
+            <div class="partner-info">
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-calendar-alt text-success me-2"></i>
+                <span>Durée: 2020-2023</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="fas fa-map-marker-alt text-success me-2"></i>
+                <span>Localisation: Régions de Kolda, Tambacounda, Matam</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div id="carouselScolaire" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselScolaire" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselScolaire" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselScolaire" data-bs-slide-to="2"></button>
+          </div>
+          <div class="carousel-inner rounded-3 overflow-hidden shadow">
+            <div class="carousel-item active">
+              <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   class="d-block w-100" alt="École moderne" style="height: 300px; object-fit: cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <p>École moderne construite</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   class="d-block w-100" alt="Salle de classe équipée" style="height: 300px; object-fit: cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <p>Salle de classe équipée</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   class="d-block w-100" alt="Cérémonie d'inauguration" style="height: 300px; object-fit: cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <p>Cérémonie d'inauguration</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselScolaire" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselScolaire" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+<!-- Nouveau Projet: ZES Diass -->
+<div class="row align-items-center" data-animate>
+  <div class="col-md-6 order-md-2">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4">
+          <div class="icon-wrapper bg-success bg-gradient rounded-circle p-3 me-3">
+            <i class="fas fa-industry fa-2x text-white"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-1">Zone Économique Spéciale de Diass</h4>
+            <span class="badgebg-success bg-gradient">Économique</span>
+          </div>
+        </div>
+        <p class="text-muted mb-4">
+          Partenariat majeur avec <strong>SERTEM Diass Industrie</strong> pour le développement 
+          de la ZES de Diass, un hub industriel moderne sur 1,000 hectares destiné 
+          à attirer les investissements et booster l'économie sénégalaise.
+        </p>
+        <div class="partner-info">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-calendar-alt text-success me-2"></i>
+            <span>Durée: 2023-2027</span>
+          </div>
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-map-marker-alt text-success me-2"></i>
+            <span>Localisation: Diass, Région de Thiès</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="fas fa-chart-line text-success me-2"></i>
+            <span>Investissement: 500 milliards FCFA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 order-md-1">
+    <div id="carouselZES" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="5"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="6"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="7"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="8"></button>
+        <button type="button" data-bs-target="#carouselZES" data-bs-slide-to="9"></button>
+      </div>
+      <div class="carousel-inner rounded-3 overflow-hidden shadow">
+        <div class="carousel-item active">
+          <img src="assets/img/sertem1.jpeg" 
+               class="d-block w-100" alt="Plan directeur ZES Diass" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem2.jpeg" 
+               class="d-block w-100" alt="Travaux d'infrastructure" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem3.jpeg" 
+               class="d-block w-100" alt="Usines en construction" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem4.jpeg" 
+               class="d-block w-100" alt="Signature de partenariat" style="height: 300px; object-fit: cover;">
+          
+        </div>
+        <!-- Photos supplémentaires (6 nouvelles) -->
+        <div class="carousel-item">
+          <img src="assets/img/sertem5.jpeg" 
+               class="d-block w-100" alt="Infrastructures routières" style="height: 300px; object-fit: cover;">
+         
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem6.jpeg" 
+               class="d-block w-100" alt="Zones industrielles aménagées" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem7.jpeg" 
+               class="d-block w-100" alt="Bâtiments administratifs" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem8.jpeg" 
+               class="d-block w-100" alt="Installations logistiques" style="height: 300px; object-fit: cover;">
+          <div class="carousel-caption d-none d-md-block">
+            <p>Installations logistiques avancées</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem9.jpeg" 
+               class="d-block w-100" alt="Équipements énergétiques" style="height: 300px; object-fit: cover;">
+           
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/sertem10.jpeg" 
+               class="d-block w-100" alt="Vue aérienne du site" style="height: 300px; object-fit: cover;">
+          
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselZES" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselZES" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+     
 </section>
 
+
   <!-- Impact -->
-  <section id="impact">
-    <div class="container">
-      <h2 class="section-title text-white">Notre Impact</h2>
-      <h3 data-animate>Construire un avenir meilleur pour le Sénégal et l’Afrique</h3>
-      <p data-animate>Linking Worlds SUARL s’engage pour la durabilité économique, sociale et environnementale. Nous développons des projets qui favorisent la croissance inclusive, la réduction des inégalités et la protection de l’environnement.</p>
+  <section id="impact" style="background: var(--gradient-dark);">
+    <div class="container text-center text-white">
+      <h2 class="section-title text-white mb-4">Notre Vision pour l'Avenir</h2>
+      <h3 class="fw-bold mb-4" data-animate>Construire un Sénégal Prospère et Durable</h3>
+      <p class="lead mb-5" data-animate>Nous œuvrons chaque jour pour créer des solutions innovantes qui transforment les défis en opportunités, en favorisant une croissance inclusive et respectueuse de notre environnement.</p>
+      <div class="mt-5">
+        <a href="contact.html" class="btn btn-light btn-lg px-5 py-3">
+          <i class="fas fa-handshake me-2"></i> Rejoignez Notre Mission
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-white pt-5">
-  <div class="container">
-    <!-- Contact -->
-    <div class="footer-contact text-center mb-4">
-      <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
-      <p>
-        <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye <br>
-        <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
-        <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
-        <strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
-        <strong>NINEA :</strong> 00411831 1 D1<br>
-        <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
-      </p>
+  <footer class="pt-5">
+    <div class="container">
+      <div class="footer-contact">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h3 class="text-white mb-4"><i class="fas fa-map-marker-alt me-2"></i> Contactez-nous</h3>
+            <p class="text-white mb-0">
+              <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
+              <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+              <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+              <strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
+              <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <div class="footer-social">
+              <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-white">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://x.com/Linkingworld25" class="text-white">
+                <i class="fab fa-x"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center py-4">
+        <p class="mb-0 text-white-50">
+          © 2025 <span class="text-success fw-bold">Linking Worlds SUARL</span> — Excellence, Innovation & Développement Durable
+        </p>
+        <small class="text-white-50">Tous droits réservés • Site créé avec passion</small>
+      </div>
     </div>
-
-    <!-- Réseaux sociaux -->
-    <div class="footer-social text-center mb-4">
-      <h5 class="mb-3">Suivez-nous</h5>
-        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
-      <a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
-      <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
-      <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
-      <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
-    </div>
-
-    <!-- Copyright -->
-    <div class="text-center py-3 border-top border-secondary">
-      <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
-    </div>
-  </div>
-</footer>
-
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Apparition douce au scroll
-    const elements = document.querySelectorAll('[data-animate]');
-    function animateOnScroll() {
+    // Animation au scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('[data-animate]');
       elements.forEach(el => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight - 100) {
-          el.classList.add('visible');
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
         }
       });
-    }
-    window.addEventListener('scroll', animateOnScroll);
-    animateOnScroll();
-   const counters = document.querySelectorAll('.counter');
-
-    const startCounting = (counter) => {
-      const target = +counter.getAttribute('data-target');
-      const speed = 80; // ajustable : plus petit = plus rapide
-      const increment = target / speed;
-
-      const updateCount = () => {
-        const current = +counter.innerText;
-        if (current < target) {
-          counter.innerText = Math.ceil(current + increment);
-          setTimeout(updateCount, 40);
-        } else {
-          counter.innerText = target;
-        }
-      };
-
-      updateCount();
     };
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          startCounting(entry.target);
-          observer.unobserve(entry.target);
-        }
+    // Compteurs animés
+    const animateCounters = () => {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        
+        const updateCounter = () => {
+          current += step;
+          if (current < target) {
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target;
+          }
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            updateCounter();
+            observer.unobserve(counter);
+          }
+        }, { threshold: 0.5 });
+        
+        observer.observe(counter);
       });
-    }, { threshold: 0.6 });
+    };
 
-    counters.forEach(counter => observer.observe(counter));
+    // Effets de particules pour le hero
+    const createParticles = () => {
+      const container = document.getElementById('particles-js');
+      if (!container) return;
+      
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.width = `${Math.random() * 20 + 5}px`;
+        particle.style.height = particle.style.width;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(particle);
+      }
+    };
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      // Style initial pour les éléments animés
+      document.querySelectorAll('[data-animate]').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      });
+      
+      // Événements
+      window.addEventListener('scroll', animateOnScroll);
+      window.addEventListener('load', () => {
+        animateOnScroll();
+        animateCounters();
+        createParticles();
+      });
+      
+      // Navbar scroll effect
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+          navbar.style.transform = 'translateY(0)';
+          return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > 100) {
+          navbar.style.transform = 'translateY(-100%)';
+        } else {
+          navbar.style.transform = 'translateY(0)';
+        }
+        lastScroll = currentScroll;
+      });
+      
+      // Effet de survol amélioré pour les cartes
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          card.style.zIndex = '10';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          setTimeout(() => {
+            card.style.zIndex = '1';
+          }, 300);
+        });
+      });
+    });
   </script>
-  <script src="assets/js/main.js"></script>
 </body>
 </html>

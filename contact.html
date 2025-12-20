@@ -3,113 +3,491 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - Linking Worlds SUARL</title>
+  <title>Contact - Linking Worlds SUARL | Contactez Notre Équipe</title>
 
   <!-- Bootstrap & FontAwesome -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- AOS Animation CSS -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
   <style>
     :root {
-      --green: #198754;
-      --purple: #6f42c1;
-      --white: #ffffff;
+      --primary-green: #1a9f6e;
+      --dark-green: #147a54;
+      --primary-purple: #7b4ae2;
+      --dark-purple: #5d2ec9;
+      --gradient-primary: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+      --gradient-dark: linear-gradient(135deg, var(--dark-purple), var(--dark-green));
+      --gradient-light: linear-gradient(135deg, #f0f7ff, #e6f7f0);
+      --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-      scroll-behavior: smooth;
+      line-height: 1.7;
+      color: #2d3748;
+      background: #f8f9fa;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar { background-color: var(--white); }
-    .navbar .nav-link { color: var(--purple); font-weight: 500; transition: 0.3s; }
-    .navbar .nav-link.active,
-    .navbar .nav-link:hover { color: var(--green); }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
 
-    /* Hero */
+    /* Navbar moderne */
+    .navbar {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 20px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      transition: var(--transition);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      padding: 8px 20px !important;
+      margin: 0 5px;
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+      color: #2d3748 !important;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transform: translateX(-50%);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::before,
+    .nav-link.active::before {
+      width: 80%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-purple) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section spectaculaire */
     #contact-hero {
-      background: linear-gradient(120deg, var(--purple), var(--green));
-      color: var(--white);
-      height: 60vh;
+      min-height: 60vh;
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
       text-align: center;
-      padding-top: 80px;
-      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+      padding: 100px 20px;
+      color: white;
     }
 
-    /* Section Titles */
-    .section-title {
-      font-weight: 700;
-      color: var(--purple);
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 3rem;
+    #contact-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    #contact-hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      line-height: 1.2;
+    }
+
+    #contact-hero p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 0;
       position: relative;
     }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 60px;
+      position: relative;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .section-title::after {
-      content: "";
-      width: 80px;
-      height: 4px;
-      background: var(--green);
-      display: block;
-      margin: 15px auto 0;
-      border-radius: 10px;
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--gradient-primary);
+      border-radius: 5px;
     }
 
-    /* Cards */
-    .info-card {
-      border-left: 5px solid var(--green);
-      background-color: #fff;
-      transition: transform 0.3s, box-shadow 0.3s;
-      padding: 20px;
-      text-align: center;
-    }
-    .info-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    /* Form Contact */
+    .contact-form-container {
+      background: white;
+      border-radius: 30px;
+      padding: 60px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Form Buttons */
-    #contact-form .btn-success {
-      background-color: var(--green);
-      border-color: var(--green);
+    .contact-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--gradient-primary);
+    }
+
+    .form-control {
+      padding: 18px 25px;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-purple);
+      box-shadow: 0 0 0 3px rgba(123, 74, 226, 0.1);
+      background: white;
+    }
+
+    .form-label {
       font-weight: 600;
-    }
-    #contact-form .btn-success:hover {
-      background-color: var(--purple);
-      border-color: var(--purple);
+      color: #2d3748;
+      margin-bottom: 10px;
     }
 
-    /* Animations */
-    .fade-in {
+    .contact-btn {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 20px 50px;
+      border: none;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(123, 74, 226, 0.3);
+    }
+
+    .contact-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(45deg);
+      transition: transform 0.6s ease;
+    }
+
+    .contact-btn:hover::after {
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+
+    /* Info Cards */
+    .contact-card {
+      background: white;
+      border-radius: 25px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
+    }
+
+    .contact-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-card i {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover i {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    /* Map Container */
+    .map-container {
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-primary);
       opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 1s forwards;
-    }
-    @keyframes fadeInUp {
-      to { opacity: 1; transform: translateY(0); }
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
     }
 
-    section { padding: 80px 0; }
+    .map-container:hover .map-overlay {
+      opacity: 0.1;
+    }
 
-    iframe { border: 0; border-radius: 10px; }
+    /* Horaires */
+    .hours-container {
+      background: var(--gradient-light);
+      border-radius: 25px;
+      padding: 40px;
+      margin-top: 60px;
+    }
+
+    .hour-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .hour-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Équipe Contact */
+    .team-contact {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .team-contact:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--gradient-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: var(--primary-green);
+      font-size: 2.5rem;
+      border: 5px solid white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Footer */
+    footer {
+      background: #111827;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-contact {
+      background: var(--gradient-dark);
+      padding: 70px 40px;
+      border-radius: 30px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--gradient-primary);
+      transform: translateY(-5px) rotate(10deg);
+    }
+
+    /* Message de confirmation */
+    .success-message {
+      background: var(--gradient-light);
+      border: 2px solid var(--primary-green);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 30px;
+      display: none;
+    }
+
+    .success-message i {
+      font-size: 4rem;
+      color: var(--primary-green);
+      margin-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      #contact-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .contact-form-container {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #contact-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+      
+      .contact-card {
+        margin-bottom: 30px;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
-        <img src="assets/img/logo.JPG" alt="Logo" height="40" class="me-2"> Linking Worlds
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="55">
+        <span>Linking Worlds</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
@@ -122,6 +500,7 @@
             <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
             <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
               <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+              <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
               <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
               <li><a class="dropdown-item" href="btp.html">BTP</a></li>
@@ -134,115 +513,258 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section id="contact-hero" class="fade-in">
-    <div class="container">
-      <h1 class="display-4 fw-bold">Contactez-nous</h1>
-      <p class="lead">Pour toute demande de renseignements ou partenariat</p>
+  <!-- Hero -->
+  <section id="contact-hero" data-aos="fade-down">
+    <div class="hero-content">
+      <h1>Contactez Notre Équipe</h1>
+      <p>Notre équipe d'experts est à votre écoute pour répondre à toutes vos questions et accompagner vos projets</p>
+      <div class="mt-5">
+        <a href="#contact-form" class="btn btn-light btn-lg px-5 py-3">
+          <i class="fas fa-paper-plane me-2"></i> Envoyer un Message
+        </a>
+      </div>
     </div>
   </section>
-<!-- Contact Form Section -->
-<section id="contact-form" class="bg-light fade-in">
-  <div class="container">
-    <h2 class="section-title mb-5">Envoyez-nous un message</h2>
-    <div class="row justify-content-center">
-      <div class="col-md-8">
-        <form action="https://formspree.io/f/TON_URL_ICI" method="POST">
-          <div class="mb-3">
-            <label for="name" class="form-label">Nom</label>
-            <input type="text" class="form-control" id="name" name="Nom" required>
+
+  <!-- Contact Info Cards -->
+  <section id="contact-info" class="bg-light">
+    <div class="container">
+      <h2 class="section-title text-center mb-5" data-aos="fade-up">Comment Nous Contacter</h2>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4 class="mb-3">Notre Siège</h4>
+            <p class="mb-4">Thiaroye Sur Mer, Niangue 2<br>BP 20001 Thiaroye<br>Dakar, Sénégal</p>
+            <a href="#map" class="btn btn-outline-success">
+              <i class="fas fa-directions me-2"></i> Voir sur la carte
+            </a>
           </div>
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control" id="email" name="Email" required>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="contact-card">
+            <i class="fas fa-phone-volume"></i>
+            <h4 class="mb-3">Téléphone</h4>
+            <p class="mb-2">
+              <strong>Direction Générale :</strong><br>
+              +221 76 594 12 12
+            </p>
+            <p class="mb-4">
+              <strong>Service Commercial :</strong><br>
+              +221 77 326 95 03
+            </p>
+            <a href="tel:+221765941212" class="btn btn-outline-success">
+              <i class="fas fa-phone me-2"></i> Appeler maintenant
+            </a>
           </div>
-          <div class="mb-3">
-            <label for="subject" class="form-label">Sujet</label>
-            <input type="text" class="form-control" id="subject" name="Sujet" required>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h4 class="mb-3">Email & Réseaux</h4>
+            <p class="mb-2">
+              <strong>Informations générales :</strong><br>
+              linkingw@yahoo.com
+            </p>
+            <p class="mb-4">
+              <strong>Service client :</strong><br>
+              support@linkingworlds.com
+            </p>
+            <a href="mailto:linkingw@yahoo.com" class="btn btn-outline-success">
+              <i class="fas fa-envelope me-2"></i> Envoyer un email
+            </a>
           </div>
-          <div class="mb-3">
-            <label for="message" class="form-label">Message</label>
-            <textarea class="form-control" id="message" name="Message" rows="5" required></textarea>
-          </div>
-          <!-- Redirection après envoi -->
-          <input type="hidden" name="_next" value="contact.html">
-          <!-- Anti-spam honeypot -->
-          <input type="text" name="_gotcha" style="display:none">
-          <div class="d-grid">
-            <button type="submit" class="btn btn-success btn-lg">Envoyer</button>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-  <!-- Info Cards Section -->
-  <section id="contact-info" class="fade-in">
+  <!-- Contact Form -->
+  <section id="contact-form">
     <div class="container">
-      <h2 class="section-title mb-5 text-center">Nos coordonnées</h2>
-      <div class="row g-4 mb-5 text-center">
-        <div class="col-md-4">
-          <div class="info-card">
-            <i class="fas fa-map-marker-alt fa-2x text-success mb-3"></i>
-            <h5>Siège Social</h5>
-            <p>Thiaroye sur Mer, Niangue 2, Dakar, Sénégal</p>
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+          <h2 class="section-title mb-4">Envoyez-nous un Message</h2>
+          <p class="lead mb-4">Vous avez un projet, une question ou souhaitez devenir partenaire ? Notre équipe vous répondra dans les plus brefs délais.</p>
+          
+          <div class="hours-container" data-aos="fade-right" data-aos-delay="200">
+            <h4 class="mb-4"><i class="fas fa-clock me-2 text-success"></i> Nos Horaires</h4>
+            <div class="hour-item">
+              <span>Lundi - Vendredi</span>
+              <span class="fw-bold">8h00 - 18h00</span>
+            </div>
+            <div class="hour-item">
+              <span>Samedi</span>
+              <span class="fw-bold">9h00 - 13h00</span>
+            </div>
+            <div class="hour-item">
+              <span>Dimanche</span>
+              <span class="fw-bold text-muted">Fermé</span>
+            </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="info-card">
-            <i class="fas fa-phone fa-2x text-success mb-3"></i>
-            <h5>Téléphone</h5>
-            <p>+221 76 594 12 12 / +221 77 326 95 03</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="info-card">
-            <i class="fas fa-envelope fa-2x text-success mb-3"></i>
-            <h5>Email</h5>
-            <p>linkingw@yahoo.com</p>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="contact-form-container">
+            <form id="contactForm">
+              <div class="mb-4">
+                <label for="name" class="form-label">Nom complet</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+              
+              <div class="mb-4">
+                <label for="email" class="form-label">Adresse email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              </div>
+              
+              <div class="mb-4">
+                <label for="phone" class="form-label">Numéro de téléphone</label>
+                <input type="tel" class="form-control" id="phone" name="phone">
+              </div>
+              
+              <div class="mb-4">
+                <label for="subject" class="form-label">Sujet</label>
+                <select class="form-select" id="subject" name="subject" required>
+                  <option value="">Sélectionnez un sujet</option>
+                  <option value="Devis">Demande de devis</option>
+                  <option value="Information">Demande d'information</option>
+                  <option value="Partenariat">Proposition de partenariat</option>
+                  <option value="Recrutement">Candidature spontanée</option>
+                  <option value="Autre">Autre demande</option>
+                </select>
+              </div>
+              
+              <div class="mb-4">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+              </div>
+              
+              <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                <label class="form-check-label" for="newsletter">
+                  Je souhaite recevoir les actualités et offres de Linking Worlds
+                </label>
+              </div>
+              
+              <button type="submit" class="contact-btn">
+                <i class="fas fa-paper-plane me-2"></i> Envoyer le message
+              </button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+              <i class="fas fa-check-circle"></i>
+              <h4 class="mb-3">Message envoyé avec succès !</h4>
+              <p class="mb-0">Nous vous répondrons dans les plus brefs délais.</p>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Google Map -->
-      <div class="row">
-        <div class="col-12">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d8018903.890042258!2d-13.332651557126322!3d11.077527989941581!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec10b2a8257bc49%3A0x315ba7c5dc620e0d!2sLinking%20worlds%20suarl!5e0!3m2!1sen!2ssn!4v1761773932793!5m2!1sen!2ssn"
-            width="100%" height="400" allowfullscreen="" loading="lazy">
-          </iframe>
+  <!-- Équipe Contact -->
+  <section class="bg-light">
+    <div class="container">
+      <h2 class="section-title text-center mb-5" data-aos="fade-up">Vos Interlocuteurs Dédiés</h2>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="team-contact">
+            <div class="team-avatar">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h4 class="text-center mb-3">Ousmane Diop</h4>
+            <p class="text-center text-success mb-3">Directeur Général</p>
+            <p class="text-center mb-4">Responsable des relations partenariales et stratégiques.</p>
+            <div class="text-center">
+              <a href="mailto:direction@linkingworlds.com" class="btn btn-sm btn-outline-success me-2">
+                <i class="fas fa-envelope me-1"></i> Email
+              </a>
+              <a href="tel:+221765941212" class="btn btn-sm btn-outline-success">
+                <i class="fas fa-phone me-1"></i> Appeler
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="team-contact">
+            <div class="team-avatar">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h4 class="text-center mb-3">Fatou Ndiaye</h4>
+            <p class="text-center text-success mb-3">Responsable Service Client</p>
+            <p class="text-center mb-4">À votre écoute pour toutes vos questions et demandes.</p>
+            <div class="text-center">
+              <a href="mailto:service.client@linkingworlds.com" class="btn btn-sm btn-outline-success me-2">
+                <i class="fas fa-envelope me-1"></i> Email
+              </a>
+              <a href="tel:+221773269503" class="btn btn-sm btn-outline-success">
+                <i class="fas fa-phone me-1"></i> Appeler
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section id="map">
+    <div class="container">
+      <h2 class="section-title text-center mb-5" data-aos="fade-up">Notre Localisation</h2>
+      <div class="map-container" data-aos="fade-up">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d8018903.890042258!2d-13.332651557126322!3d11.077527989941581!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec10b2a8257bc49%3A0x315ba7c5dc620e0d!2sLinking%20worlds%20suarl!5e0!3m2!1sen!2ssn!4v1761773932793!5m2!1sen!2ssn"
+          width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+        <div class="map-overlay">
+          <i class="fas fa-map-marker-alt me-2"></i> Linking Worlds SUARL
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-white pt-5">
+  <footer class="pt-5">
     <div class="container">
-      <div class="footer-contact text-center mb-4" style="background-color: var(--purple); padding: 60px 20px;">
-        <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
-        <p>
-          <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
-          <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
-          <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
-          <strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
-          <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+      <div class="footer-contact">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h3 class="text-white mb-4"><i class="fas fa-map-marker-alt me-2"></i> Contactez-nous</h3>
+            <p class="text-white mb-0">
+              <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
+              <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+              <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+              <strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
+              <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <div class="footer-social">
+              <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-white">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center py-4">
+        <p class="mb-0 text-white-50">
+          © 2025 <span class="text-success fw-bold">Linking Worlds SUARL</span> — Excellence, Innovation & Développement Durable
         </p>
-      </div>
-
-      <div class="footer-social text-center mb-4">
-        <h5 class="mb-3">Suivez-nous</h5>
-        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
-      </div>
-
-      <div class="text-center py-3 border-top border-secondary">
-        <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+        <small class="text-white-50">Tous droits réservés • Page Contact</small>
       </div>
     </div>
   </footer>
@@ -251,7 +773,97 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000, once: true });
+    // Initialisation AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll <= 0) {
+        navbar.style.transform = 'translateY(0)';
+        return;
+      }
+
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Gestion du formulaire
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Récupération des données
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value,
+        newsletter: document.getElementById('newsletter').checked
+      };
+      
+      // Validation simple
+      if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return;
+      }
+      
+      // Simulation d'envoi (remplacer par votre logique d'envoi)
+      console.log('Données du formulaire:', formData);
+      
+      // Affichage du message de succès
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'block';
+      
+      // Réinitialisation du formulaire après 5 secondes
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+        document.getElementById('contactForm').style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+      }, 5000);
+    });
+
+    // Animation des cartes au survol
+    document.querySelectorAll('.contact-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.zIndex = '10';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        setTimeout(() => {
+          card.style.zIndex = '1';
+        }, 300);
+      });
+    });
+
+    // Smooth scroll pour les ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
   </script>
 </body>
 </html>

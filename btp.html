@@ -3,123 +3,603 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BTP - Linking Worlds SUARL</title>
+  <title>BTP - Linking Worlds SUARL | Construction & Infrastructures Durables</title>
 
   <!-- Bootstrap & FontAwesome -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- AOS CSS -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
   <style>
     :root {
-      --green: #198754;
-      --purple: #6f42c1;
-      --white: #ffffff;
+      --primary-green: #1a9f6e;
+      --dark-green: #147a54;
+      --primary-purple: #7b4ae2;
+      --dark-purple: #5d2ec9;
+      --gradient-primary: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+      --gradient-dark: linear-gradient(135deg, var(--dark-purple), var(--dark-green));
+      --gradient-light: linear-gradient(135deg, #f0f7ff, #e6f7f0);
+      --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-      scroll-behavior: smooth;
+      line-height: 1.7;
+      color: #2d3748;
+      background: #f8f9fa;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar { background-color: var(--white); }
-    .navbar .nav-link { color: var(--purple); font-weight: 500; transition: 0.3s; }
-    .navbar .nav-link.active,
-    .navbar .nav-link:hover { color: var(--green); }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
 
-    /* Hero */
+    /* Navbar moderne */
+    .navbar {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 20px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      transition: var(--transition);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      padding: 8px 20px !important;
+      margin: 0 5px;
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+      color: #2d3748 !important;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transform: translateX(-50%);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::before,
+    .nav-link.active::before {
+      width: 80%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-purple) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section spectaculaire */
     #btp-hero {
-      background: linear-gradient(120deg, var(--purple), var(--green));
-      color: var(--white);
-      height: 50vh;
+      min-height: 70vh;
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
       text-align: center;
-      padding-top: 80px;
+      padding: 100px 20px;
+      color: white;
     }
-    #btp-hero h1 { font-weight: 700; }
 
-    /* Section title */
-    .section-title {
-      font-weight: 700;
-      color: var(--purple);
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 3rem;
+    #btp-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    #btp-hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      line-height: 1.2;
+    }
+
+    #btp-hero p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 0;
       position: relative;
     }
-    .section-title::after {
-      content: "";
-      width: 80px;
-      height: 4px;
-      background: var(--green);
-      display: block;
-      margin: 15px auto 0;
-      border-radius: 10px;
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 60px;
+      position: relative;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    /* Cards */
-    .card {
-      border-radius: 15px;
-      padding: 30px 25px;
-      background-color: #fff;
-      transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--gradient-primary);
+      border-radius: 5px;
+    }
+
+    /* Cards modernes */
+    .btp-card {
+      border: none;
+      border-radius: 25px;
+      padding: 50px 35px;
+      height: 100%;
+      background: white;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       text-align: center;
     }
-    .card i {
-      font-size: 3rem;
-      color: var(--green);
-      margin-bottom: 15px;
-      transition: color 0.3s ease;
-    }
-    .card:hover {
-      background: linear-gradient(135deg, var(--purple), var(--green));
-      color: var(--white);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-    }
-    .card:hover i,
-    .card:hover .card-title,
-    .card:hover .card-text { color: #fff; }
 
-    /* Buttons */
-    .btn-green {
-      background-color: var(--green);
-      color: #fff;
-      border-radius: 50px;
-      padding: 10px 25px;
-      transition: 0.3s;
+    .btp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
     }
-    .btn-green:hover {
-      background-color: var(--purple);
-      color: #fff;
+
+    .btp-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .btp-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btp-card i {
+      font-size: 3.5rem;
+      margin-bottom: 30px;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .btp-card:hover i {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .btp-card h5 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #2d3748;
+      font-weight: 700;
+    }
+
+    .btp-card p {
+      color: #718096;
+      line-height: 1.6;
+    }
+
+    /* Badges de spécialités */
+    .specialty-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: var(--gradient-light);
+      color: var(--primary-green);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 10px 5px 20px;
+      border: 2px solid rgba(26, 159, 110, 0.1);
+    }
+
+    /* Processus */
+    .process-container {
+      position: relative;
+      padding: 60px 0;
+    }
+
+    .process-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .process-step {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      padding: 0 15px;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border: 4px solid var(--primary-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+
+    .process-step:hover .step-number {
+      background: var(--gradient-primary);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    /* Projets réels */
+    .project-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      height: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-img {
+      height: 250px;
+      background: var(--gradient-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-green);
+      font-size: 4rem;
+    }
+
+    .project-content {
+      padding: 30px;
+    }
+
+    .project-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      background: var(--gradient-light);
+      color: var(--primary-green);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    /* Témoignages */
+    .testimonial-card {
+      border: none;
+      border-radius: 25px;
+      padding: 40px;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-card i.fa-quote-left {
+      font-size: 2.5rem;
+      color: var(--primary-green);
+      opacity: 0.3;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .testimonial-author-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20px;
+      color: var(--primary-green);
+      font-size: 1.5rem;
+    }
+
+    /* Accordéon FAQ moderne */
+    .accordion-item {
+      border: none;
+      border-radius: 15px !important;
+      margin-bottom: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-button {
+      background: white;
+      color: #2d3748;
+      font-weight: 600;
+      padding: 25px;
+      border: none;
+      border-radius: 15px !important;
+      transition: var(--transition);
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231a9f6e' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      transform: rotate(-180deg);
+    }
+
+    .accordion-body {
+      padding: 25px;
+      background: #f8f9fa;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* CTA Section */
+    .btp-cta {
+      background: var(--gradient-dark);
+      color: white;
+      padding: 100px 40px;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .btp-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .cta-btn {
+      background: white;
+      color: var(--dark-purple);
+      padding: 18px 50px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--gradient-primary);
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    /* Statistiques */
+    .stats-container {
+      background: var(--gradient-light);
+      border-radius: 25px;
+      padding: 60px 40px;
+      margin: 80px auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 1.1rem;
     }
 
     /* Footer */
     footer {
-      background-color: var(--green);
-      color: var(--white);
+      background: #111827;
+      color: white;
+      position: relative;
+      overflow: hidden;
     }
-    footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
-    footer a:hover { color: var(--purple); }
-    .footer-contact { background-color: var(--purple); padding: 60px 20px; }
-    .footer-contact p { max-width: 700px; margin: 0 auto; }
+
+    .footer-contact {
+      background: var(--gradient-dark);
+      padding: 70px 40px;
+      border-radius: 30px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--gradient-primary);
+      transform: translateY(-5px) rotate(10deg);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      #btp-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .btp-card {
+        padding: 40px 25px;
+      }
+      
+      .process-line {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #btp-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+      
+      .btp-cta {
+        padding: 60px 20px;
+      }
+      
+      .process-step {
+        margin-bottom: 40px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
-        <img src="assets/img/logo.JPG" alt="Logo" height="40" class="me-2"> Linking Worlds
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="55">
+        <span>Linking Worlds</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
@@ -128,15 +608,17 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
-  <li class="nav-item dropdown">
+          <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
             <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
               <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+              <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
               <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
-              <li><a class="dropdown-item" href="btp.html">BTP</a></li>
+              <li><a class="dropdown-item active" href="btp.html">BTP</a></li>
               <li><a class="dropdown-item" href="fournitures.html">Fournitures & Prestations</a></li>
-            </ul>          <li class="nav-item"><a class="nav-link active" href="btp.html">BTP</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -145,51 +627,188 @@
 
   <!-- Hero -->
   <section id="btp-hero" data-aos="fade-down">
-    <div class="container">
-      <h1 class="display-5 fw-bold">Bâtiments & Travaux Publics</h1>
-      <p class="lead">Construction, rénovation, matériaux et services de chantier pour tous vos projets</p>
-      <a href="contact.html" class="btn btn-green mt-3">Demandez un devis</a>
+    <div class="hero-content">
+      <h1>Construisons l'Avenir Ensemble</h1>
+      <p>Expertise en bâtiment, travaux publics et infrastructures durables pour des projets qui marquent le temps</p>
+      <div class="mt-5">
+        <a href="#services" class="btn btn-light btn-lg px-5 py-3 me-3">
+          <i class="fas fa-hard-hat me-2"></i> Nos Services
+        </a>
+        <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3">
+          <i class="fas fa-file-alt me-2"></i> Demander un Devis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistiques -->
+  <section class="container stats-container" data-aos="fade-up">
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Chantiers Réalisés</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Ans d'Expérience</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Satisfaction Client</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Experts Techniques</div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Prestations BTP -->
-  <section class="py-5">
+  <section id="services" class="py-5">
     <div class="container">
-      <h2 class="section-title" data-aos="fade-up">Nos Prestations BTP</h2>
+      <h2 class="section-title" data-aos="fade-up">Nos Expertises en BTP</h2>
       <div class="row g-4">
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-building"></i>
-              <h5 class="card-title">Construction & Rénovation</h5>
-              <p class="card-text">Réalisation de tous types de bâtiments et infrastructures, rénovation complète ou partielle, respect des normes et sécurité.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="btp-card">
+            <i class="fas fa-city"></i>
+            <h5>Construction Neuve</h5>
+            <p>Bâtiments résidentiels, commerciaux et industriels avec matériaux de qualité et respect des normes environnementales.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Résidentiel</span>
+              <span class="specialty-badge">Commercial</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-cubes"></i>
-              <h5 class="card-title">Vente de matériaux</h5>
-              <p class="card-text">Béton, ciment, fer, sable, outillage et quincaillerie essentiels pour vos projets.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="btp-card">
+            <i class="fas fa-tools"></i>
+            <h5>Rénovation & Réhabilitation</h5>
+            <p>Transformation et modernisation de bâtiments existants avec techniques innovantes et matériaux durables.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Rénovation</span>
+              <span class="specialty-badge">Modernisation</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-digging"></i>
-              <h5 class="card-title">Terrassement & Fondations</h5>
-              <p class="card-text">Excavation, nivellement, préparation de terrain et fondations solides.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="btp-card">
+            <i class="fas fa-road"></i>
+            <h5>Travaux Publics</h5>
+            <p>Infrastructures routières, réseaux hydrauliques et travaux d'aménagement urbain pour le développement des territoires.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Routes</span>
+              <span class="specialty-badge">Réseaux</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-tools"></i>
-              <h5 class="card-title">Outillage & Équipement</h5>
-              <p class="card-text">Fourniture d’outils professionnels, équipements de chantier et matériel de manutention.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="btp-card">
+            <i class="fas fa-boxes"></i>
+            <h5>Matériaux & Fournitures</h5>
+            <p>Béton, ciment, fer, matériaux composites et outillage professionnel pour tous vos chantiers.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Matériaux</span>
+              <span class="specialty-badge">Outillage</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="btp-card">
+            <i class="fas fa-mountain"></i>
+            <h5>Terrassement & Fondations</h5>
+            <p>Excavation, nivellement et fondations solides pour garantir la stabilité et la durabilité de vos constructions.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Excavation</span>
+              <span class="specialty-badge">Fondations</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="btp-card">
+            <i class="fas fa-hammer"></i>
+            <h5>Gros Œuvre</h5>
+            <p>Structure, maçonnerie, charpente et toiture pour l'ossature robuste et durable de vos bâtiments.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Structure</span>
+              <span class="specialty-badge">Maçonnerie</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="btp-card">
+            <i class="fas fa-paint-roller"></i>
+            <h5>Second Œuvre & Finitions</h5>
+            <p>Isolation, plâtrerie, électricité, plomberie et finitions de haute qualité pour des espaces fonctionnels et esthétiques.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Finitions</span>
+              <span class="specialty-badge">Installations</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="btp-card">
+            <i class="fas fa-solar-panel"></i>
+            <h5>Construction Durable</h5>
+            <p>Solutions écologiques, énergies renouvelables et matériaux biosourcés pour des bâtiments éco-responsables.</p>
+            <div class="mt-4">
+              <span class="specialty-badge">Écologique</span>
+              <span class="specialty-badge">Énergies vertes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets Récents -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Nos Réalisations Récentes</h2>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-school"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-badge">Éducation</span>
+              <h5>Complexe Scolaire Moderne</h5>
+              <p>Construction d'un établissement scolaire de 12 salles de classe avec équipements numériques et espaces verts.</p>
+              <small class="text-muted">Livré en 2024 • Dakar</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-swimming-pool"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-badge">Sport & Loisirs</span>
+              <h5>Rénovation Piscine Olympique</h5>
+              <p>Modernisation complète avec système de filtration écologique et aménagement des abords pour les JOJ 2026.</p>
+              <small class="text-muted">En cours • Dakar</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-card">
+            <div class="project-img">
+              <i class="fas fa-industry"></i>
+            </div>
+            <div class="project-content">
+              <span class="project-badge">Industriel</span>
+              <h5>Zone Économique Spéciale</h5>
+              <p>Développement d'infrastructures pour la zone industrielle de Diass avec SERTEM.</p>
+              <small class="text-muted">2023 • Diass</small>
             </div>
           </div>
         </div>
@@ -198,87 +817,191 @@
   </section>
 
   <!-- Processus -->
-  <section class="py-5 bg-light">
+  <section class="py-5">
     <div class="container">
-      <h2 class="section-title text-center" data-aos="fade-up">Notre Processus</h2>
-      <div class="row text-center g-4 mt-4">
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-          <i class="fas fa-search fa-3x text-success mb-3"></i>
-          <h5>Étude du projet</h5>
-          <p>Analyse du site et définition des besoins du client.</p>
-        </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-          <i class="fas fa-pencil-ruler fa-3x text-success mb-3"></i>
-          <h5>Conception & Plan</h5>
-          <p>Plans détaillés et devis adaptés aux attentes.</p>
-        </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-          <i class="fas fa-hard-hat fa-3x text-success mb-3"></i>
-          <h5>Réalisation</h5>
-          <p>Construction et suivi du chantier selon les normes.</p>
-        </div>
-        <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
-          <i class="fas fa-thumbs-up fa-3x text-success mb-3"></i>
-          <h5>Livraison & Suivi</h5>
-          <p>Réception du chantier et accompagnement post-livraison.</p>
+      <h2 class="section-title text-center" data-aos="fade-up">Notre Méthodologie de Travail</h2>
+      <div class="process-container" data-aos="fade-up">
+        <div class="process-line d-none d-lg-block"></div>
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <h5>Étude & Conception</h5>
+              <p>Analyse approfondie du site et conception sur mesure selon vos besoins spécifiques.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <h5>Planification & Budget</h5>
+              <p>Définition du planning détaillé et établissement d'un budget transparent et optimisé.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <h5>Réalisation & Contrôle</h5>
+              <p>Exécution rigoureuse avec contrôle qualité permanent et communication régulière.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="process-step">
+              <div class="step-number">4</div>
+              <h5>Livraison & Suivi</h5>
+              <p>Remise des clés et accompagnement post-chantier pour garantir votre satisfaction.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Témoignages -->
-  <section class="py-5">
+  <section class="py-5 bg-light">
     <div class="container">
-      <h2 class="section-title text-center" data-aos="fade-up">Ils nous font confiance</h2>
+      <h2 class="section-title text-center" data-aos="fade-up">Nos Clients Témoignent</h2>
       <div class="row g-4 mt-4">
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card h-100 text-center p-3">
-            <p>"Travail sérieux et qualité irréprochable. Notre bâtiment a été livré dans les délais."</p>
-            <h6 class="fw-bold mt-3">— M. Diouf</h6>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"La construction de notre siège social par Linking Worlds a dépassé nos attentes. Le respect des délais et la qualité des finitions sont exceptionnels."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-img">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">M. Abdoulaye Diouf</h6>
+                <small class="text-muted">Directeur Général, Groupe Diouf</small>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100 text-center p-3">
-            <p>"Équipe professionnelle, respect des normes et matériaux de qualité."</p>
-            <h6 class="fw-bold mt-3">— A. Sow</h6>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"Notre partenariat avec Linking Worlds pour la rénovation de la piscine olympique a été marqué par un professionnalisme et une expertise remarquables."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-img">
+                <i class="fas fa-swimmer"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">Mme Aminata Sow</h6>
+                <small class="text-muted">Présidente, Comité Olympique</small>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="card h-100 text-center p-3">
-            <p>"Nous recommandons Linking Worlds pour tout projet de construction."</p>
-            <h6 class="fw-bold mt-3">— S. Fall</h6>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"Le complexe scolaire construit par Linking Worlds a transformé l'éducation dans notre communauté. Des bâtiments modernes, fonctionnels et durables."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-img">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div>
+                <h6 class="mb-0">M. Samba Fall</h6>
+                <small class="text-muted">Inspecteur d'Académie</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="py-5 bg-light">
+  <!-- CTA Section -->
+  <section class="py-5">
     <div class="container">
-      <h2 class="section-title text-center" data-aos="fade-up">Questions fréquentes</h2>
-      <div class="accordion mt-4" id="faqAccordion">
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="faq1">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
-              Quels types de bâtiments réalisez-vous ?
-            </button>
-          </h2>
-          <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Nous réalisons des bâtiments résidentiels, commerciaux et infrastructures publiques.
+      <div class="btp-cta" data-aos="fade-up">
+        <h2>Prêt à Bâtir Votre Projet ?</h2>
+        <p class="mb-4">Notre équipe d'experts est à votre disposition pour concrétiser vos ambitions de construction avec excellence et innovation.</p>
+        <a href="contact.html" class="cta-btn">
+          <i class="fas fa-hard-hat me-2"></i> Demander un Devis Gratuit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Questions Fréquentes</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="accordion" id="faqAccordion" data-aos="fade-up">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="false" aria-controls="faqOne">
+                  Quels sont vos délais moyens pour une construction résidentielle ?
+                </button>
+              </h2>
+              <div id="faqOne" class="accordion-collapse collapse" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Les délais varient selon la complexité et la taille du projet :
+                  • Maison individuelle standard : 6-9 mois
+                  • Villa de luxe : 9-12 mois
+                  • Immeuble collectif (4 étages) : 12-18 mois
+                  • Bâtiment commercial : 8-15 mois
+                  Nous respectons scrupuleusement les délais contractuels grâce à notre planification rigoureuse et notre gestion de projet optimisée.
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="faq2">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
-              Fournissez-vous le matériel nécessaire pour le chantier ?
-            </button>
-          </h2>
-          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Oui, nous fournissons tout le matériel et outillage nécessaire selon le projet.
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Proposez-vous des garanties sur vos constructions ?
+                </button>
+              </h2>
+              <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Oui, nous offrons des garanties complètes :
+                  • Garantie décennale : 10 ans sur les éléments structurels
+                  • Garantie de parfait achèvement : 1 an sur les finitions
+                  • Garantie biennale : 2 ans sur les équipements
+                  • Garantie de bon fonctionnement : 2 ans sur les installations
+                  Toutes nos garanties sont assurées et conformes à la réglementation sénégalaise en vigueur.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Travaillez-vous avec des matériaux écologiques ?
+                </button>
+              </h2>
+              <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Absolument ! Nous sommes engagés dans la construction durable :
+                  • Matériaux locaux et biosourcés
+                  • Isolation écologique performante
+                  • Systèmes de récupération d'eau de pluie
+                  • Panneaux solaires et énergies renouvelables
+                  • Matériaux recyclés et recyclables
+                  • Conception bioclimatique pour optimiser l'efficacité énergétique
+                  Nous pouvons vous proposer différentes options écologiques adaptées à votre budget.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                  Comment se déroule le processus de suivi de chantier ?
+                </button>
+              </h2>
+              <div id="faqFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Nous assurons un suivi rigoureux et transparent :
+                  • Réunions de chantier hebdomadaires
+                  • Rapports d'avancement détaillés
+                  • Photos et vidéos régulières du chantier
+                  • Plateforme en ligne de suivi en temps réel
+                  • Contact dédié disponible 7j/7
+                  • Visites de chantier programmées avec vous
+                  • Contrôle qualité à chaque étape
+                  Vous êtes informé en permanence de l'avancement de votre projet.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -287,34 +1010,47 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-white pt-5">
+  <footer class="pt-5">
     <div class="container">
-      <!-- Contact -->
-      <div class="footer-contact text-center mb-4">
-        <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
-        <p>
-          <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye <br>
-          <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
-          <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
-          <strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
-          <strong>NINEA :</strong> 00411831 1 D1<br>
-          <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+      <div class="footer-contact">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h3 class="text-white mb-4"><i class="fas fa-map-marker-alt me-2"></i> Contactez-nous</h3>
+            <p class="text-white mb-0">
+              <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
+              <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+              <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+              <strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
+              <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <div class="footer-social">
+              <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-white">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center py-4">
+        <p class="mb-0 text-white-50">
+          © 2025 <span class="text-success fw-bold">Linking Worlds SUARL</span> — Excellence, Innovation & Développement Durable
         </p>
-      </div>
-
-      <!-- Réseaux sociaux -->
-      <div class="footer-social text-center mb-4">
-        <h5 class="mb-3">Suivez-nous</h5>
-        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
-      </div>
-
-      <!-- Copyright -->
-      <div class="text-center py-3 border-top border-secondary">
-        <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+        <small class="text-white-50">Tous droits réservés • Page BTP</small>
       </div>
     </div>
   </footer>
@@ -323,8 +1059,62 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000, once: true });
-  </script>
+    // Initialisation AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
 
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll <= 0) {
+        navbar.style.transform = 'translateY(0)';
+        return;
+      }
+
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Animation des statistiques
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const value = target.textContent.replace('+', '');
+          if (!isNaN(value)) {
+            animateCounter(target, parseInt(value));
+          }
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(stat => observer.observe(stat));
+
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+        }
+      }, 30);
+    }
+  </script>
 </body>
 </html>

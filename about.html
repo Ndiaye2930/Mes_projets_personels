@@ -3,91 +3,546 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>À propos - Linking Worlds SUARL</title>
+<title>À propos - Linking Worlds SUARL | Notre Histoire & Valeurs</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green: #198754;
-  --purple: #6f42c1;
-  --white: #ffffff;
-  --gradient-start: #198754;
-  --gradient-end: #6f42c1;
+  --primary-green: #1a9f6e;
+  --dark-green: #147a54;
+  --primary-purple: #7b4ae2;
+  --dark-purple: #5d2ec9;
+  --gradient-primary: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+  --gradient-dark: linear-gradient(135deg, var(--dark-purple), var(--dark-green));
+  --gradient-light: linear-gradient(135deg, #f0f7ff, #e6f7f0);
+  --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
 }
 
-/* Body */
-body { font-family: Arial, sans-serif; scroll-behavior: smooth; line-height:1.7; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* Navbar */
-.navbar { background-color: var(--white); }
-.navbar .nav-link { color: var(--purple); font-weight:500; }
-.navbar .nav-link.active, .navbar .nav-link:hover { color: var(--green); }
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  color: #2d3748;
+  background: #f8f9fa;
+  overflow-x: hidden;
+}
 
-/* Hero */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* Navbar moderne */
+.navbar {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 20px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  transition: var(--transition);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.8rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-brand img {
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.navbar-brand:hover img {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.nav-link {
+  font-weight: 500;
+  padding: 8px 20px !important;
+  margin: 0 5px;
+  border-radius: 50px;
+  transition: var(--transition);
+  position: relative;
+  color: #2d3748 !important;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 3px;
+  transform: translateX(-50%);
+  transition: var(--transition);
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+  width: 80%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-purple) !important;
+  transform: translateY(-2px);
+}
+
+/* Hero Section spectaculaire */
 #about-hero {
-  min-height:70vh;
-  background: linear-gradient(to right, var(--green), var(--purple));
-  color: var(--white);
-  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
-  padding:5rem 2rem;
+  min-height: 90vh;
+  background: var(--gradient-dark);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  color: white;
 }
-#about-hero h1 { font-size:3rem; font-weight:700; margin-bottom:1rem; animation:fadeInDown 1s ease forwards; }
-#about-hero p { font-size:1.4rem; max-width:700px; animation:fadeInUp 1s ease forwards; animation-delay:0.5s; opacity:0; }
 
-/* Animations */
-@keyframes fadeInDown { from {opacity:0; transform:translateY(-50px);} to {opacity:1; transform:translateY(0);} }
-@keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+#about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
 
-/* Section titles */
-section { padding:100px 2rem; }
-.section-title { font-weight:700; margin-bottom:2rem; color: var(--purple); position:relative; }
-.section-title::after { content:''; width:60px; height:3px; background: var(--green); display:block; margin:10px auto 0; border-radius:2px; }
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
 
-/* Cards style & hover animations */
-.card-about, .value-card, .team-card, .engagement-card, .partner-card, .history-card {
-  border-radius:20px;
-  padding:2.5rem;
-  background: linear-gradient(145deg, #f8f9fa, #e9ecef);
-  margin-bottom:2rem;
-  text-align:center;
-  transition:0.5s all;
-  opacity:0;
-  transform:translateY(50px) rotateX(10deg);
-  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+#about-hero h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #ffffff, #e0f7fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  line-height: 1.2;
 }
-.card-about i, .value-card i, .team-card i, .engagement-card i, .partner-card i, .history-card i {
-  font-size:3rem;
-  color: var(--green);
-  margin-bottom:1rem;
-  transition:0.3s all;
+
+#about-hero p {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
-.card-about:hover, .value-card:hover, .team-card:hover, .engagement-card:hover, .partner-card:hover, .history-card:hover {
-  transform: translateY(-15px) scale(1.05) rotateX(0deg);
-  box-shadow:0 20px 40px rgba(0,0,0,0.25);
-  background: linear-gradient(145deg, var(--gradient-start), var(--gradient-end));
-  color:#fff;
+
+/* Sections */
+section {
+  padding: 120px 0;
+  position: relative;
 }
-.card-about:hover i, .value-card:hover i, .team-card:hover i, .engagement-card:hover i, .partner-card:hover i, .history-card:hover i {
-  color:#fff;
-  transform: scale(1.3) rotate(10deg);
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: var(--gradient-primary);
+  border-radius: 5px;
+}
+
+/* Cards modernes */
+.card-about, .value-card, .team-card, .engagement-card, .history-card {
+  border: none;
+  border-radius: 25px;
+  padding: 50px 35px;
+  height: 100%;
+  background: white;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.card-about::before, .value-card::before, .team-card::before, 
+.engagement-card::before, .history-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.card-about:hover::before, .value-card:hover::before, .team-card:hover::before,
+.engagement-card:hover::before, .history-card:hover::before {
+  transform: scaleX(1);
+}
+
+.card-about:hover, .value-card:hover, .team-card:hover, 
+.engagement-card:hover, .history-card:hover {
+  transform: translateY(-20px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-about i, .value-card i, .team-card i, 
+.engagement-card i, .history-card i {
+  font-size: 3.5rem;
+  margin-bottom: 30px;
+  display: inline-block;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: var(--transition);
+}
+
+.card-about:hover i, .value-card:hover i, .team-card:hover i,
+.engagement-card:hover i, .history-card:hover i {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Qui sommes-nous */
+#who-we-are {
+  background: var(--gradient-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.globe-icon {
+  font-size: 12rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* Historique Timeline */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-primary);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 60px;
+  width: 45%;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+}
+
+.timeline-item:nth-child(even) {
+  left: 55%;
+}
+
+.timeline-item:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.timeline-year {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-primary);
+  color: white;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Valeurs Section */
+.value-card {
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.value-card h5 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #2d3748;
+}
+
+.value-card p {
+  color: #718096;
+  line-height: 1.6;
+}
+
+/* Équipe Section */
+.team-card {
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.team-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  background: var(--gradient-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  color: var(--primary-green);
+  border: 5px solid white;
+  box-shadow: var(--shadow-sm);
+}
+
+.team-card h5 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #2d3748;
+}
+
+.team-card .position {
+  color: var(--primary-green);
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* Engagements */
+.engagement-card {
+  text-align: center;
+  padding: 40px 25px;
+}
+
+/* Partenaires Carousel */
+#partners {
+  background: white;
+  position: relative;
+}
+
+.partner-logo {
+  height: 80px;
+  margin: 20px;
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: var(--transition);
+}
+
+.partner-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 20px;
+  opacity: 0.8;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Mission & Vision */
+.mission-vision {
+  background: var(--gradient-dark);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-vision::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.mission-card, .vision-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 50px 40px;
+  text-align: center;
+  height: 100%;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mission-card:hover, .vision-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mission-card i, .vision-card i {
+  font-size: 4rem;
+  margin-bottom: 30px;
+  color: white;
 }
 
 /* Footer */
-footer { background-color: var(--green); color: var(--white); }
-footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
-footer a:hover { color: var(--purple); }
-.footer-contact { background-color: var(--purple); padding: 60px 20px; }
-.footer-contact p { max-width: 700px; margin: 0 auto; }
+footer {
+  background: #111827;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
 
+.footer-contact {
+  background: var(--gradient-dark);
+  padding: 70px 40px;
+  border-radius: 30px;
+  margin-top: -50px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  margin: 0 10px;
+  transition: var(--transition);
+}
+
+.footer-social a:hover {
+  background: var(--gradient-primary);
+  transform: translateY(-5px) rotate(10deg);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  #about-hero h1 {
+    font-size: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .timeline::before {
+    left: 30px;
+  }
+  
+  .timeline-item {
+    width: calc(100% - 80px);
+    left: 80px !important;
+  }
+  
+  .timeline-year {
+    left: -60px;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #about-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  section {
+    padding: 80px 0;
+  }
+  
+  .card-about, .value-card, .team-card, 
+  .engagement-card, .history-card {
+    padding: 30px 20px;
+  }
+}
 </style>
 </head>
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
 <div class="container">
-<a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
-<img src="assets/img/logo.JPG" alt="Logo" height="40" class="me-2"> Linking Worlds
+<a class="navbar-brand" href="index.html">
+<img src="assets/img/logo.JPG" alt="Logo" height="55">
+<span>Linking Worlds</span>
 </a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
 <span class="navbar-toggler-icon"></span>
@@ -100,6 +555,7 @@ footer a:hover { color: var(--purple); }
 <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
 <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
 <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
+<li><hr class="dropdown-divider"></li>
 <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
 <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
 <li><a class="dropdown-item" href="btp.html">BTP</a></li>
@@ -114,54 +570,142 @@ footer a:hover { color: var(--purple); }
 
 <!-- Hero -->
 <section id="about-hero">
-<h1>À propos de Linking Worlds SUARL</h1>
-<p>Engagés dans le développement durable, le commerce, le BTP, l’import-export et les services, nous fournissons des solutions responsables et innovantes pour nos clients et partenaires.</p>
+<div class="hero-content">
+<h1>Notre Histoire & Nos Valeurs</h1>
+<p>Depuis sa création, Linking Worlds SUARL s'engage à construire des ponts durables entre les économies, en combinant innovation, responsabilité et excellence pour un avenir prospère.</p>
+<div class="mt-5">
+<a href="#who-we-are" class="btn btn-light btn-lg px-5 py-3">
+<i class="fas fa-arrow-down me-2"></i> Découvrir Notre Histoire
+</a>
+</div>
+</div>
 </section>
 
 <!-- Qui sommes-nous -->
-<section id="who-we-are" style="background: linear-gradient(135deg, #e8f5e9, #f3e5f5); padding: 120px 2rem;">
+<section id="who-we-are">
 <div class="container">
-<h2 class="section-title text-center mb-5" style="color:#6f42c1;">Qui sommes-nous ?</h2>
-<div class="row align-items-center g-4">
-<div class="col-md-6">
+<h2 class="section-title text-center mb-5">Qui Sommes-Nous ?</h2>
+<div class="row align-items-center g-5">
+<div class="col-lg-6" data-animate>
 <div class="card-about">
-<p style="font-size:1.1rem; color:#333;">Linking Worlds SUARL est une entreprise sénégalaise dynamique, spécialisée dans le développement durable, le commerce, l’import-export, le BTP et les prestations de services. Nous intégrons l’innovation et la responsabilité dans toutes nos actions.</p>
-<p style="font-size:1.1rem; color:#333;">Notre mission est de créer un impact positif sur la société et l’environnement, en combinant performance économique et engagement social et écologique.</p>
+<div class="mb-4">
+<i class="fas fa-globe-africa"></i>
+</div>
+<h3 class="mb-4">Une Entreprise Visionnaire</h3>
+<p class="lead mb-4">Linking Worlds SUARL est une entreprise sénégalaise d'excellence, spécialisée dans le développement durable, le commerce international, le BTP et les services innovants.</p>
+<p>Notre mission est de créer des solutions durables qui génèrent une valeur ajoutée significative pour nos clients, nos partenaires et les communautés où nous opérons.</p>
 </div>
 </div>
-<div class="col-md-6 text-center">
-<i class="fas fa-globe fa-6x text-success"></i>
+<div class="col-lg-6 text-center" data-animate>
+<i class="fas fa-globe globe-icon"></i>
 </div>
 </div>
 </div>
 </section>
 
-<!-- Historique -->
-<section id="history" style="background:#f8f9fa; padding:120px 2rem;">
-  <div class="container">
-    <h2 class="section-title text-center mb-5" style="color:#198754;">Notre Historique</h2>
-    <div class="row align-items-center g-4">
-      <div class="col-md-6 text-center">
-        <i class="fas fa-history fa-6x text-purple" style="color:#6f42c1;"></i>
-      </div>
-      <div class="col-md-6">
-        <div class="history-card">
-          <p style="font-size:1.1rem; color:#333;">Depuis notre création, nous avons accompagné des projets variés, allant de la construction d’infrastructures à la gestion de commerce international. Nous avons évolué pour devenir un acteur reconnu dans le développement durable et l’innovation.</p>
-          <p style="font-size:1.1rem; color:#333;">Chaque projet que nous menons vise à renforcer la durabilité, l’éthique et l’impact positif sur nos communautés et notre environnement.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- Mission & Vision -->
+<section class="mission-vision">
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-6" data-animate>
+<div class="mission-card">
+<i class="fas fa-bullseye"></i>
+<h3 class="mb-4">Notre Mission</h3>
+<p>Fournir des solutions innovantes et durables qui connectent les opportunités commerciales, construisent des infrastructures de qualité et promeuvent un développement économique responsable au Sénégal et en Afrique.</p>
+</div>
+</div>
+<div class="col-lg-6" data-animate>
+<div class="vision-card">
+<i class="fas fa-eye"></i>
+<h3 class="mb-4">Notre Vision</h3>
+<p>Devenir le partenaire de référence en Afrique pour le développement durable, reconnu pour notre intégrité, notre innovation et notre impact positif sur les communautés et l'environnement.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Historique Timeline -->
+<section id="history" class="bg-light">
+<div class="container">
+<h2 class="section-title text-center mb-5">Notre Parcours</h2>
+<div class="timeline">
+<div class="timeline-item" data-animate>
+<div class="timeline-year">2017</div>
+<h4>Fondation</h4>
+<p>Création de Linking Worlds SUARL avec une vision claire : connecter les opportunités commerciales entre le Sénégal et le monde.</p>
+</div>
+<div class="timeline-item" data-animate>
+<div class="timeline-year">2018</div>
+<h4>Expansion Commerciale</h4>
+<p>Lancement de nos activités d'import-export et développement de notre réseau de partenaires internationaux.</p>
+</div>
+<div class="timeline-item" data-animate>
+<div class="timeline-year">2019</div>
+<h4>Diversification</h4>
+<p>Entrée sur le marché du BTP avec des projets d'infrastructures durables et innovantes.</p>
+</div>
+<div class="timeline-item" data-animate>
+<div class="timeline-year">2020-2022</div>
+<h4>Croissance & Innovation</h4>
+<p>Développement de projets majeurs en partenariat avec des leaders internationaux et adoption de technologies vertes.</p>
+</div>
+<div class="timeline-item" data-animate>
+<div class="timeline-year">2023-Présent</div>
+<h4>Leadership Régional</h4>
+<p>Consolidation de notre position comme acteur majeur du développement durable en Afrique de l'Ouest.</p>
+</div>
+</div>
+</div>
 </section>
 
 <!-- Nos valeurs -->
-<section id="values" class="bg-light">
+<section id="values">
 <div class="container">
-<h2 class="section-title text-center">Nos Valeurs</h2>
-<div class="row justify-content-center">
-<div class="col-md-4"><div class="value-card text-center"><i class="fas fa-leaf"></i><h5>Durabilité</h5><p>Respect de l’environnement et des ressources naturelles pour un futur durable.</p></div></div>
-<div class="col-md-4"><div class="value-card text-center"><i class="fas fa-handshake"></i><h5>Éthique</h5><p>Commerce équitable et relations transparentes avec nos partenaires et clients.</p></div></div>
-<div class="col-md-4"><div class="value-card text-center"><i class="fas fa-rocket"></i><h5>Innovation</h5><p>Solutions créatives et efficaces pour accompagner tous vos projets professionnels.</p></div></div>
+<h2 class="section-title text-center mb-5">Nos Valeurs Fondatrices</h2>
+<div class="row g-4">
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-leaf"></i>
+<h5>Durabilité</h5>
+<p>Nous intégrons des pratiques écologiques dans toutes nos activités pour préserver l'environnement et construire un avenir durable.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-shield-alt"></i>
+<h5>Intégrité</h5>
+<p>Transparence, honnêteté et éthique guident chacune de nos décisions et interactions commerciales.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-lightbulb"></i>
+<h5>Innovation</h5>
+<p>Nous adoptons les technologies de pointe et développons des solutions créatives pour répondre aux défis modernes.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-hands-helping"></i>
+<h5>Collaboration</h5>
+<p>Nous croyons en la force du partenariat et travaillons main dans la main avec nos clients et partenaires.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-trophy"></i>
+<h5>Excellence</h5>
+<p>Nous visons l'excellence dans chaque projet, avec un engagement total envers la qualité et la satisfaction client.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="value-card">
+<i class="fas fa-heart"></i>
+<h5>Impact Social</h5>
+<p>Nous investissons dans le développement communautaire et créons des opportunités pour les populations locales.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -169,105 +713,226 @@ footer a:hover { color: var(--purple); }
 <!-- Équipe -->
 <section id="team" class="bg-light">
 <div class="container">
-<h2 class="section-title text-center">Notre Équipe</h2>
-<div class="row justify-content-center">
-<div class="col-md-4"><div class="team-card text-center"><i class="fas fa-user-tie"></i><h5>Directeur Général</h5><p>Responsable de la stratégie globale et des partenariats internationaux.</p></div></div>
-<div class="col-md-4"><div class="team-card text-center"><i class="fas fa-user-cog"></i><h5>Responsable BTP</h5><p>Supervision des projets de construction et d’infrastructures.</p></div></div>
-<div class="col-md-4"><div class="team-card text-center"><i class="fas fa-user-gear"></i><h5>Responsable Commerce & Logistique</h5><p>Gestion des opérations commerciales, import-export et services logistiques.</p></div></div>
+<h2 class="section-title text-center mb-5">Notre Équipe de Direction</h2>
+<div class="row g-4">
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="team-card">
+<div class="team-img">
+<i class="fas fa-user-tie"></i>
+</div>
+<h5>Ousmane Diop</h5>
+<span class="position">Directeur Général</span>
+<p>Vision stratégique et développement des partenariats internationaux. Plus de 15 ans d'expérience dans le commerce international.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="team-card">
+<div class="team-img">
+<i class="fas fa-hard-hat"></i>
+</div>
+<h5>Amadou Diallo</h5>
+<span class="position">Directeur BTP</span>
+<p>Expert en construction durable avec une expertise dans les infrastructures complexes. Dirige nos grands projets d'infrastructures.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="team-card">
+<div class="team-img">
+<i class="fas fa-ship"></i>
+</div>
+<h5>Fatou Ndiaye</h5>
+<span class="position">Directrice Commerce & Logistique</span>
+<p>Spécialiste en supply chain internationale et gestion des opérations commerciales transfrontalières.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
 
 <!-- Engagements -->
-<section id="engagements" class="bg-light">
+<section id="engagements">
 <div class="container">
-<h2 class="section-title text-center">Nos Engagements</h2>
-<div class="row justify-content-center">
-<div class="col-md-4"><div class="engagement-card text-center"><i class="fas fa-globe"></i><h5>Responsabilité sociale</h5><p>Soutien aux communautés locales et actions solidaires.</p></div></div>
-<div class="col-md-4"><div class="engagement-card text-center"><i class="fas fa-recycle"></i><h5>Durabilité écologique</h5><p>Projets respectueux de l’environnement et des ressources naturelles.</p></div></div>
-<div class="col-md-4"><div class="engagement-card text-center"><i class="fas fa-lightbulb"></i><h5>Innovation & Excellence</h5><p>Solutions créatives et performantes pour tous nos clients.</p></div></div>
+<h2 class="section-title text-center mb-5">Nos Engagements</h2>
+<div class="row g-4">
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="engagement-card">
+<i class="fas fa-seedling"></i>
+<h5>Développement Durable</h5>
+<p>Intégration systématique des critères ESG dans tous nos projets et processus décisionnels.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="engagement-card">
+<i class="fas fa-users"></i>
+<h5>Responsabilité Sociale</h5>
+<p>Création d'emplois locaux, formation professionnelle et soutien aux initiatives communautaires.</p>
+</div>
+</div>
+<div class="col-lg-4 col-md-6" data-animate>
+<div class="engagement-card">
+<i class="fas fa-handshake"></i>
+<h5>Éthique des Affaires</h5>
+<p>Respect strict des normes éthiques, lutte contre la corruption et promotion du commerce équitable.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
 
-<!-- Partenaires Carousel -->
+<!-- Partenaires -->
 <section id="partners" class="py-5 bg-light">
 <div class="container">
-<h2 class="section-title text-center mb-5">Nos Partenaires</h2>
+<h2 class="section-title text-center mb-5">Nos Partenaires de Confiance</h2>
 <div id="partnersCarousel" class="carousel slide" data-bs-ride="carousel">
-  <div class="carousel-inner text-center">
-    <div class="carousel-item active">
-      <img src="assets/img/pfeiffer.JPG" class="d-inline-block mx-3" alt="Pfeiffer Sénégal" style="height:100px;">
-      <img src="assets/img/sades.JPG" class="d-inline-block mx-3" alt="SADES" style="height:100px;">
-      <img src="assets/img/nge.png" class="d-inline-block mx-3" alt="NGE" style="height:100px;">
-      <img src="assets/img/batinov.png"  class="d-inline-block" alt="batinov" style="height:100px;">
-      <img src="assets/img/sertem.png"  class="d-inline-block" alt="sertem" style="height:100px;">
-      <img src="assets/img/sogea.png"  class="d-inline-block" alt="sogea" style="height:100px;">
-      <img src="assets/img/diass.JPG"  class="d-inline-block" alt="diass" style="height:100px;">
-
-
-
-    </div>
-    <!-- Ajouter d'autres carousel-item si plus de logos -->
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#partnersCarousel" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Précédent</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#partnersCarousel" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Suivant</span>
-  </button>
+<div class="carousel-inner">
+<div class="carousel-item active">
+<div class="d-flex justify-content-center align-items-center flex-wrap">
+<img src="assets/img/pfeiffer.JPG" class="partner-logo" alt="Pfeiffer Sénégal">
+<img src="assets/img/sades.JPG" class="partner-logo" alt="SADES">
+<img src="assets/img/nge.png" class="partner-logo" alt="NGE">
+</div>
+</div>
+<div class="carousel-item">
+<div class="d-flex justify-content-center align-items-center flex-wrap">
+<img src="assets/img/batinov.png" class="partner-logo" alt="BATINOV">
+<img src="assets/img/sertem.png" class="partner-logo" alt="SERTEM">
+<img src="assets/img/sogea.png" class="partner-logo" alt="SOGEA">
+</div>
+</div>
+<div class="carousel-item">
+<div class="d-flex justify-content-center align-items-center flex-wrap">
+<img src="assets/img/diass.JPG" class="partner-logo" alt="Diass Industries">
+</div>
+</div>
+</div>
+<button class="carousel-control-prev" type="button" data-bs-target="#partnersCarousel" data-bs-slide="prev">
+<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+<span class="visually-hidden">Précédent</span>
+</button>
+<button class="carousel-control-next" type="button" data-bs-target="#partnersCarousel" data-bs-slide="next">
+<span class="carousel-control-next-icon" aria-hidden="true"></span>
+<span class="visually-hidden">Suivant</span>
+</button>
 </div>
 </div>
 </section>
 
 <!-- Footer -->
-<footer class="bg-dark text-white pt-5">
+<footer class="pt-5">
 <div class="container">
-<div class="footer-contact text-center mb-4">
-<h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
-<p>
-<strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye <br>
+<div class="footer-contact">
+<div class="row align-items-center">
+<div class="col-lg-8">
+<h3 class="text-white mb-4"><i class="fas fa-map-marker-alt me-2"></i> Contactez-nous</h3>
+<p class="text-white mb-0">
+<strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
 <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
 <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
-<strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
-<strong>NINEA :</strong> 00411831 1 D1<br>
+<strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
 <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
 </p>
 </div>
-<div class="footer-social text-center mb-4">
-<h5 class="mb-3">Suivez-nous</h5>
-        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
-<a href="#" class="text-success mx-2"><i class="fab fa-twitter fa-2x"></i></a>
-<a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
-<a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
-<a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
+<div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+<div class="footer-social">
+<a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-white">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a href="#" class="text-white">
+<i class="fab fa-twitter"></i>
+</a>
+<a href="#" class="text-white">
+<i class="fab fa-linkedin-in"></i>
+</a>
+<a href="#" class="text-white">
+<i class="fab fa-instagram"></i>
+</a>
+<a href="#" class="text-white">
+<i class="fab fa-youtube"></i>
+</a>
 </div>
-<div class="text-center py-3 border-top border-secondary">
-<p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+</div>
+</div>
+</div>
+
+<div class="text-center py-4">
+<p class="mb-0 text-white-50">
+© 2025 <span class="text-success fw-bold">Linking Worlds SUARL</span> — Excellence, Innovation & Développement Durable
+</p>
+<small class="text-white-50">Tous droits réservés • Page À Propos</small>
 </div>
 </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-function revealCards() {
-  const cards = document.querySelectorAll('.card-about, .value-card, .team-card, .engagement-card, .partner-card, .history-card');
-  cards.forEach((card, index) => {
-    const rect = card.getBoundingClientRect();
-    if(rect.top < window.innerHeight - 100 && !card.classList.contains('visible')) {
-      setTimeout(() => {
-        card.classList.add('visible');
-        card.style.opacity = 1;
-        card.style.transform = 'translateY(0) rotateX(0deg)';
-      }, index * 150);
-    }
-  });
+// Animation au scroll
+const animateOnScroll = () => {
+const elements = document.querySelectorAll('[data-animate], .card-about, .value-card, .team-card, .engagement-card, .history-card');
+elements.forEach((el, index) => {
+const rect = el.getBoundingClientRect();
+if (rect.top < window.innerHeight - 100) {
+setTimeout(() => {
+el.style.opacity = '1';
+el.style.transform = 'translateY(0)';
+}, index * 150);
 }
-window.addEventListener('scroll', revealCards);
-window.addEventListener('load', revealCards);
-</script>
+});
+};
 
+// Initialisation des animations
+document.addEventListener('DOMContentLoaded', () => {
+// Style initial pour les éléments animés
+document.querySelectorAll('[data-animate], .card-about, .value-card, .team-card, .engagement-card, .history-card').forEach(el => {
+el.style.opacity = '0';
+el.style.transform = 'translateY(50px)';
+el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+});
+
+// Événements
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+
+// Navbar scroll effect
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+const navbar = document.querySelector('.navbar');
+const currentScroll = window.pageYOffset;
+
+if (currentScroll <= 0) {
+navbar.style.transform = 'translateY(0)';
+return;
+}
+
+if (currentScroll > lastScroll && currentScroll > 100) {
+navbar.style.transform = 'translateY(-100%)';
+} else {
+navbar.style.transform = 'translateY(0)';
+}
+lastScroll = currentScroll;
+});
+
+// Carousel automatique
+const carousel = document.querySelector('#partnersCarousel');
+if (carousel) {
+setInterval(() => {
+const bsCarousel = new bootstrap.Carousel(carousel);
+bsCarousel.next();
+}, 5000);
+}
+
+// Effets de survol améliorés
+document.querySelectorAll('.card-about, .value-card, .team-card, .engagement-card, .history-card').forEach(card => {
+card.addEventListener('mouseenter', () => {
+card.style.zIndex = '10';
+});
+
+card.addEventListener('mouseleave', () => {
+setTimeout(() => {
+card.style.zIndex = '1';
+}, 300);
+});
+});
+});
+</script>
 </body>
 </html>

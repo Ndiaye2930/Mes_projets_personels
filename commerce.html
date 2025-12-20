@@ -3,113 +3,490 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Commerce - Linking Worlds SUARL</title>
+  <title>Commerce - Linking Worlds SUARL | Solutions Commerciales Innovantes</title>
 
   <!-- Bootstrap & FontAwesome -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- AOS CSS -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
   <style>
     :root {
-      --green: #198754;
-      --purple: #6f42c1;
-      --white: #ffffff;
+      --primary-green: #1a9f6e;
+      --dark-green: #147a54;
+      --primary-purple: #7b4ae2;
+      --dark-purple: #5d2ec9;
+      --gradient-primary: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+      --gradient-dark: linear-gradient(135deg, var(--dark-purple), var(--dark-green));
+      --gradient-light: linear-gradient(135deg, #f0f7ff, #e6f7f0);
+      --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-      scroll-behavior: smooth;
+      line-height: 1.7;
+      color: #2d3748;
+      background: #f8f9fa;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar { background-color: var(--white); }
-    .navbar .nav-link { color: var(--purple); font-weight: 500; transition: 0.3s; }
-    .navbar .nav-link.active,
-    .navbar .nav-link:hover { color: var(--green); }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
 
-    /* Hero */
+    /* Navbar moderne */
+    .navbar {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 20px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      transition: var(--transition);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .navbar-brand:hover img {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      padding: 8px 20px !important;
+      margin: 0 5px;
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+      color: #2d3748 !important;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transform: translateX(-50%);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::before,
+    .nav-link.active::before {
+      width: 80%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-purple) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section spectaculaire */
     #commerce-hero {
-      background: linear-gradient(120deg, var(--purple), var(--green));
-      color: var(--white);
-      height: 50vh;
+      min-height: 70vh;
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
       text-align: center;
-      padding-top: 80px;
+      padding: 100px 20px;
+      color: white;
     }
-    #commerce-hero h1 { font-weight: 700; }
 
-    /* Section title */
-    .section-title {
-      font-weight: 700;
-      color: var(--purple);
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 3rem;
+    #commerce-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    #commerce-hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      line-height: 1.2;
+    }
+
+    #commerce-hero p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 0;
       position: relative;
     }
-    .section-title::after {
-      content: "";
-      width: 80px;
-      height: 4px;
-      background: var(--green);
-      display: block;
-      margin: 15px auto 0;
-      border-radius: 10px;
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 60px;
+      position: relative;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    /* Cards */
-    .card {
-      border-radius: 15px;
-      padding: 30px 25px;
-      background-color: #fff;
-      transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--gradient-primary);
+      border-radius: 5px;
+    }
+
+    /* Cards modernes */
+    .commerce-card {
+      border: none;
+      border-radius: 25px;
+      padding: 50px 35px;
+      height: 100%;
+      background: white;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       text-align: center;
     }
-    .card i {
-      font-size: 3rem;
-      color: var(--green);
+
+    .commerce-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
+    }
+
+    .commerce-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .commerce-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .commerce-card i {
+      font-size: 3.5rem;
+      margin-bottom: 30px;
+      display: inline-block;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .commerce-card:hover i {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .commerce-card h5 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #2d3748;
+      font-weight: 700;
+    }
+
+    .commerce-card p {
+      color: #718096;
+      line-height: 1.6;
+    }
+
+    /* Badges de catégories */
+    .category-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: var(--gradient-light);
+      color: var(--primary-green);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 10px 5px 20px;
+      border: 2px solid rgba(26, 159, 110, 0.1);
+    }
+
+    /* Valeurs ajoutées */
+    .value-item {
+      text-align: center;
+      padding: 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .value-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-item i {
+      font-size: 2.5rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    /* Accordéon FAQ moderne */
+    .accordion-item {
+      border: none;
+      border-radius: 15px !important;
       margin-bottom: 15px;
-      transition: color 0.3s ease;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
-    .card:hover {
-      background: linear-gradient(135deg, var(--purple), var(--green));
-      color: var(--white);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+
+    .accordion-button {
+      background: white;
+      color: #2d3748;
+      font-weight: 600;
+      padding: 25px;
+      border: none;
+      border-radius: 15px !important;
+      transition: var(--transition);
     }
-    .card:hover i,
-    .card:hover .card-title,
-    .card:hover .card-text {
-      color: #fff;
+
+    .accordion-button:not(.collapsed) {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    .accordion-button::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231a9f6e' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      transform: rotate(-180deg);
+    }
+
+    .accordion-body {
+      padding: 25px;
+      background: #f8f9fa;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* CTA Section */
+    .commerce-cta {
+      background: var(--gradient-dark);
+      color: white;
+      padding: 100px 40px;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .commerce-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+
+    .cta-btn {
+      background: white;
+      color: var(--dark-purple);
+      padding: 18px 50px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--gradient-primary);
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
 
     /* Footer */
     footer {
-      background-color: var(--green);
-      color: var(--white);
+      background: #111827;
+      color: white;
+      position: relative;
+      overflow: hidden;
     }
-    footer a { color: var(--white); text-decoration: none; transition: 0.3s; }
-    footer a:hover { color: var(--purple); }
-    .footer-contact { background-color: var(--purple); padding: 60px 20px; }
-    .footer-contact p { max-width: 700px; margin: 0 auto; }
+
+    .footer-contact {
+      background: var(--gradient-dark);
+      padding: 70px 40px;
+      border-radius: 30px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--gradient-primary);
+      transform: translateY(-5px) rotate(10deg);
+    }
+
+    /* Statistiques */
+    .stats-container {
+      background: var(--gradient-light);
+      border-radius: 25px;
+      padding: 60px 40px;
+      margin: 80px auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      #commerce-hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .commerce-card {
+        padding: 40px 25px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #commerce-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+      
+      .commerce-cta {
+        padding: 60px 20px;
+      }
+    }
   </style>
 </head>
 
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
-        <img src="assets/img/logo.JPG" alt="Logo" height="40" class="me-2"> Linking Worlds
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/logo.JPG" alt="Logo" height="55">
+        <span>Linking Worlds</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
         <span class="navbar-toggler-icon"></span>
@@ -118,15 +495,17 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
-  <li class="nav-item dropdown">
+          <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
             <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
               <li><a class="dropdown-item" href="services.html">Tous les services</a></li>
-              <li><a class="dropdown-item" href="commerce.html">Commerce</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item active" href="commerce.html">Commerce</a></li>
               <li><a class="dropdown-item" href="import-export.html">Import/Export</a></li>
               <li><a class="dropdown-item" href="btp.html">BTP</a></li>
               <li><a class="dropdown-item" href="fournitures.html">Fournitures & Prestations</a></li>
-            </ul>          <li class="nav-item"><a class="nav-link active" href="commerce.html">Commerce</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -135,50 +514,93 @@
 
   <!-- Hero -->
   <section id="commerce-hero" data-aos="fade-down">
-    <div class="container">
-      <h1 class="display-5 fw-bold">Commerce</h1>
-      <p class="lead">Achat, vente, commerce équitable et distribution de produits et services</p>
+    <div class="hero-content">
+      <h1>Solutions Commerciales Innovantes</h1>
+      <p>Connecter les opportunités, développer les marchés et créer de la valeur durable pour nos partenaires commerciaux</p>
+      <div class="mt-5">
+        <a href="#services" class="btn btn-light btn-lg px-5 py-3">
+          <i class="fas fa-chart-line me-2"></i> Découvrir Nos Solutions
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Prestations -->
-  <section class="py-5">
+  <!-- Statistiques -->
+  <section class="container stats-container" data-aos="fade-up">
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Partenaires Commerciaux</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Secteurs d'Activité</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Clients Satisfaits</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Pays Desservis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prestations Commerciales -->
+  <section id="services" class="py-5">
     <div class="container">
-      <h2 class="section-title" data-aos="fade-up">Nos Prestations Commerciales</h2>
+      <h2 class="section-title" data-aos="fade-up">Nos Expertises Commerciales</h2>
       <div class="row g-4">
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-shopping-cart"></i>
-              <h5 class="card-title">Achat & Revente</h5>
-              <p class="card-text">Achat et revente de biens et services avec solutions adaptées à vos besoins spécifiques.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="commerce-card">
+            <i class="fas fa-exchange-alt"></i>
+            <h5>Achat & Revente Stratégique</h5>
+            <p>Optimisation de votre chaîne d'approvisionnement avec des solutions d'achat et revente sur mesure pour maximiser vos marges.</p>
+            <div class="mt-4">
+              <span class="category-badge">Optimisation</span>
+              <span class="category-badge">Stratégie</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-handshake"></i>
-              <h5 class="card-title">Commerce équitable</h5>
-              <p class="card-text">Promotion du commerce équitable, équité et transparence pour un développement durable.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="commerce-card">
+            <i class="fas fa-handshake"></i>
+            <h5>Commerce Équitable</h5>
+            <p>Développement de partenariats durables basés sur la transparence, l'équité et le respect mutuel pour un impact social positif.</p>
+            <div class="mt-4">
+              <span class="category-badge">Éthique</span>
+              <span class="category-badge">Durable</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-globe"></i>
-              <h5 class="card-title">Commerce en ligne</h5>
-              <p class="card-text">Vente de produits et services via une plateforme digitale moderne et sécurisée.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="commerce-card">
+            <i class="fas fa-shopping-cart"></i>
+            <h5>E-commerce & Digital</h5>
+            <p>Solutions de vente en ligne modernes et sécurisées pour étendre votre marché et optimiser votre présence digitale.</p>
+            <div class="mt-4">
+              <span class="category-badge">Digital</span>
+              <span class="category-badge">Innovation</span>
             </div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-truck"></i>
-              <h5 class="card-title">Distribution & Représentation</h5>
-              <p class="card-text">Distribution de matériels informatiques, produits alimentaires et représentation commerciale.</p>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="commerce-card">
+            <i class="fas fa-truck-loading"></i>
+            <h5>Distribution & Logistique</h5>
+            <p>Réseau de distribution performant et solutions logistiques intégrées pour une livraison efficace sur tout le territoire.</p>
+            <div class="mt-4">
+              <span class="category-badge">Logistique</span>
+              <span class="category-badge">Distribution</span>
             </div>
           </div>
         </div>
@@ -186,80 +608,166 @@
     </div>
   </section>
 
-  <!-- Domaines d’intervention -->
+  <!-- Domaines d'Intervention -->
   <section class="py-5 bg-light">
-    <div class="container text-center">
-      <h2 class="section-title" data-aos="fade-up">Nos Domaines d’Intervention</h2>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Nos Spécialités Sectorielles</h2>
       <div class="row g-4">
         <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-seedling"></i>
-              <h5 class="card-title">Agroalimentaire</h5>
-              <p class="card-text">Valorisation et distribution de produits agricoles et transformation locale.</p>
+          <div class="commerce-card">
+            <i class="fas fa-seedling"></i>
+            <h5>Agroalimentaire & Agriculture</h5>
+            <p>Distribution de produits agricoles locaux, transformation alimentaire et solutions pour l'agro-industrie.</p>
+            <div class="mt-3">
+              <span class="category-badge">Produits frais</span>
+              <span class="category-badge">Transformation</span>
             </div>
           </div>
         </div>
         <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-laptop-house"></i>
-              <h5 class="card-title">Informatique & Bureautique</h5>
-              <p class="card-text">Distribution de matériel informatique, accessoires et consommables professionnels.</p>
+          <div class="commerce-card">
+            <i class="fas fa-laptop-code"></i>
+            <h5>Technologie & Bureautique</h5>
+            <p>Matériel informatique, solutions bureautiques et équipements technologiques pour entreprises et particuliers.</p>
+            <div class="mt-3">
+              <span class="category-badge">IT</span>
+              <span class="category-badge">Bureautique</span>
             </div>
           </div>
         </div>
         <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="card h-100">
-            <div class="card-body">
-              <i class="fas fa-boxes"></i>
-              <h5 class="card-title">Produits de Grande Consommation</h5>
-              <p class="card-text">Importation et distribution de produits alimentaires et d’entretien.</p>
+          <div class="commerce-card">
+            <i class="fas fa-home"></i>
+            <h5>Biens de Consommation</h5>
+            <p>Importation et distribution de produits alimentaires, d'entretien et articles de grande consommation.</p>
+            <div class="mt-3">
+              <span class="category-badge">FMCG</span>
+              <span class="category-badge">Import</span>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs Ajoutées -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Notre Valeur Ajoutée</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="value-item">
+            <i class="fas fa-bullseye"></i>
+            <h5>Expertise Sectorielle</h5>
+            <p>Connaissance approfondie des marchés et des tendances pour des conseils stratégiques éclairés.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="value-item">
+            <i class="fas fa-shield-alt"></i>
+            <h5>Sécurité des Transactions</h5>
+            <p>Processus sécurisés et garanties pour toutes vos opérations commerciales.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="value-item">
+            <i class="fas fa-rocket"></i>
+            <h5>Innovation Continue</h5>
+            <p>Solutions commerciales avant-gardistes adaptées aux évolutions du marché.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="value-item">
+            <i class="fas fa-headset"></i>
+            <h5>Accompagnement Personnalisé</h5>
+            <p>Équipe dédiée et disponible pour vous accompagner à chaque étape.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="value-item">
+            <i class="fas fa-chart-line"></i>
+            <h5>Optimisation des Coûts</h5>
+            <p>Solutions pour maximiser votre rentabilité et réduire vos dépenses opérationnelles.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="value-item">
+            <i class="fas fa-globe-africa"></i>
+            <h5>Réseau International</h5>
+            <p>Connexions stratégiques avec des partenaires locaux et internationaux de confiance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="commerce-cta" data-aos="fade-up">
+        <h2>Prêt à Optimiser Vos Opérations Commerciales ?</h2>
+        <p class="mb-4">Notre équipe d'experts est à votre disposition pour développer des solutions sur mesure qui boosteront votre croissance commerciale.</p>
+        <a href="contact.html" class="cta-btn">
+          <i class="fas fa-handshake me-2"></i> Devenir Partenaire
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="py-5 bg-white">
+  <section class="py-5 bg-light">
     <div class="container">
-      <h2 class="section-title text-center mb-5" data-aos="fade-up">Foire aux Questions (FAQ)</h2>
-      <div class="accordion" id="faqAccordion" data-aos="fade-up">
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="faqHeadingOne">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="false" aria-controls="faqOne">
-              Quels types de produits commercialisez-vous ?
-            </button>
-          </h2>
-          <div id="faqOne" class="accordion-collapse collapse" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Nous commercialisons des produits agroalimentaires, informatiques, bureautiques ainsi que des produits de grande consommation.
+      <h2 class="section-title text-center mb-5" data-aos="fade-up">Questions Fréquentes</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="accordion" id="faqAccordion" data-aos="fade-up">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="false" aria-controls="faqOne">
+                  Quels sont vos principaux secteurs d'intervention commerciale ?
+                </button>
+              </h2>
+              <div id="faqOne" class="accordion-collapse collapse" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Nous intervenons principalement dans l'agroalimentaire, la technologie et bureautique, les biens de consommation courante, ainsi que les produits industriels et de construction. Notre expertise couvre également le commerce équitable et le e-commerce.
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="faqHeadingTwo">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
-              Livrez-vous à l’international ?
-            </button>
-          </h2>
-          <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Oui, nous assurons la distribution de nos produits au niveau national et international selon les besoins de nos clients.
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Proposez-vous des solutions de commerce international ?
+                </button>
+              </h2>
+              <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Absolument. Grâce à notre réseau de partenaires internationaux et notre expertise en import/export, nous facilitons les échanges commerciaux avec plus de 10 pays, en assurant la gestion complète de la logistique, des formalités douanières et du transport.
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="faqHeadingThree">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
-              Comment passer une commande ?
-            </button>
-          </h2>
-          <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Vous pouvez nous contacter directement via notre page Contact ou par email/téléphone pour toute demande de commande.
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Comment puis-je devenir distributeur de vos produits ?
+                </button>
+              </h2>
+              <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Nous recherchons activement des partenaires distributeurs motivés. Contactez-nous via notre formulaire de contact pour discuter des conditions de partenariat, des produits disponibles et des opportunités de développement dans votre région.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeadingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                  Quelles garanties offrez-vous sur vos produits ?
+                </button>
+              </h2>
+              <div id="faqFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Tous nos produits bénéficient de garanties conformes aux normes en vigueur. Pour les produits électroniques, nous offrons généralement une garantie d'un an. Les produits agroalimentaires sont soumis à des contrôles qualité stricts et respectent les normes sanitaires internationales.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -268,30 +776,47 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-white pt-5">
+  <footer class="pt-5">
     <div class="container">
-      <div class="footer-contact text-center mb-4">
-        <h4><i class="fas fa-envelope me-2 text-success"></i> Contact</h4>
-        <p>
-          <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
-          <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
-          <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
-          <strong>RCCM :</strong> SN-DKR-2017.A.2215 • 
-          <strong>NINEA :</strong> 00411831 1 D1<br>
-          <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+      <div class="footer-contact">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h3 class="text-white mb-4"><i class="fas fa-map-marker-alt me-2"></i> Contactez-nous</h3>
+            <p class="text-white mb-0">
+              <strong>Siège social :</strong> Thiaroye Sur Mer Niangue 2 • BP 20001 Thiaroye<br>
+              <strong>Téléphone :</strong> +221 76 594 12 12 / +221 77 326 95 03<br>
+              <strong>Email :</strong> <a href="mailto:linkingw@yahoo.com" class="text-white text-decoration-underline">linkingw@yahoo.com</a><br>
+              <strong>RCCM :</strong> SN-DKR-2017.A.2215 • <strong>NINEA :</strong> 00411831 1 D1<br>
+              <strong>Banque :</strong> Coris Bank Sénégal — 001989524401
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <div class="footer-social">
+              <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-white">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="text-white">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center py-4">
+        <p class="mb-0 text-white-50">
+          © 2025 <span class="text-success fw-bold">Linking Worlds SUARL</span> — Excellence, Innovation & Développement Durable
         </p>
-      </div>
-
-      <div class="footer-social text-center mb-4">
-        <h5 class="mb-3">Suivez-nous</h5>
-        <a href="https://www.facebook.com/profile.php?id=61582861390196" target="_blank" class="text-success mx-2"><i class="fab fa-facebook fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-instagram fa-2x"></i></a>
-        <a href="#" class="text-success mx-2"><i class="fab fa-youtube fa-2x"></i></a>
-      </div>
-
-      <div class="text-center py-3 border-top border-secondary">
-        <p class="mb-0">© 2025 <span class="text-success">Linking Worlds SUARL</span> — Tous droits réservés.</p>
+        <small class="text-white-50">Tous droits réservés • Page Commerce</small>
       </div>
     </div>
   </footer>
@@ -300,7 +825,62 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000, once: true });
+    // Initialisation AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll <= 0) {
+        navbar.style.transform = 'translateY(0)';
+        return;
+      }
+
+      if (currentScroll > lastScroll && currentScroll > 100) {
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Animation des statistiques
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const value = target.textContent.replace('+', '');
+          if (!isNaN(value)) {
+            animateCounter(target, parseInt(value));
+          }
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(stat => observer.observe(stat));
+
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+        }
+      }, 30);
+    }
   </script>
 </body>
 </html>
